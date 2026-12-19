@@ -104,7 +104,7 @@ fun CompeteScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 
     fun handleCode(raw: String) {
         val room = CompeteStore.importCode(ctx, raw)
-        if (room == null) Toast.makeText(ctx, "That is not a MyView compete code.", Toast.LENGTH_LONG).show() else onOpen("room:$room")
+        if (room == null) Toast.makeText(ctx, "That is not a Flow compete code.", Toast.LENGTH_LONG).show() else onOpen("room:$room")
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -309,7 +309,7 @@ fun RoomScreen(vm: MainViewModel, code: String, onBack: () -> Unit) {
                         }
                     }
                     Text(
-                        "Friends scan this in MyView (Me > Compete > Scan QR). It holds only your nickname and this week's numbers. Show it again whenever you want to update your score.",
+                        "Friends scan this in Flow (Me > Compete > Scan QR). It holds only your nickname and this week's numbers. Show it again whenever you want to update your score.",
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onSurfaceVariant,
                     )
@@ -318,7 +318,7 @@ fun RoomScreen(vm: MainViewModel, code: String, onBack: () -> Unit) {
                             onClick = {
                                 val send = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, "Join my MyView room \"${room.name}\" (code ${room.code}). In MyView open Me > Compete > Paste code and paste this:\n$myCode")
+                                    putExtra(Intent.EXTRA_TEXT, "Join my Flow room \"${room.name}\" (code ${room.code}). In Flow open Me > Compete > Paste code and paste this:\n$myCode")
                                 }
                                 try {
                                     ctx.startActivity(Intent.createChooser(send, "Share my code").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -339,7 +339,7 @@ fun RoomScreen(vm: MainViewModel, code: String, onBack: () -> Unit) {
                             ctx,
                             onResult = { raw ->
                                 val r = CompeteStore.importCode(ctx, raw)
-                                Toast.makeText(ctx, if (r == null) "That is not a MyView compete code." else "Friend added.", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(ctx, if (r == null) "That is not a Flow compete code." else "Friend added.", Toast.LENGTH_SHORT).show()
                             },
                             onError = { Toast.makeText(ctx, it, Toast.LENGTH_LONG).show() },
                         )
@@ -357,7 +357,7 @@ fun RoomScreen(vm: MainViewModel, code: String, onBack: () -> Unit) {
     if (showPaste) PasteDialog(onDismiss = { showPaste = false }) { raw ->
         showPaste = false
         val r = CompeteStore.importCode(ctx, raw)
-        Toast.makeText(ctx, if (r == null) "That is not a MyView compete code." else "Friend added.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(ctx, if (r == null) "That is not a Flow compete code." else "Friend added.", Toast.LENGTH_SHORT).show()
     }
     if (confirmDelete) {
         AlertDialog(

@@ -150,7 +150,7 @@ fun ReportScreen(vm: MainViewModel, onBack: () -> Unit) {
         val data = ReportData(
             title = if (monthly) "Monthly Report" else "Weekly Report",
             range = LocalDate.ofEpochDay(start).format(fmtDay) + " - " + LocalDate.ofEpochDay(today).format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault())),
-            who = profile.shownName.let { if (profile.isEmpty) "MyView" else it },
+            who = profile.shownName.let { if (profile.isEmpty) "Flow" else it },
             labels = labels, steps = stepList, stepGoal = settings.stepGoal,
             water = waterList, waterGoal = settings.waterGoalMl,
             stepsTotal = stepList.sum(), stepsAvg = stepList.sum() / days,
@@ -218,20 +218,20 @@ fun ReportScreen(vm: MainViewModel, onBack: () -> Unit) {
     }
 }
 
-/** Saves the picture in Pictures/MyView (Android 10+) or the app's own picture folder (older phones). */
+/** Saves the picture in Pictures/Flow (Android 10+) or the app's own picture folder (older phones). */
 private fun saveJpg(ctx: Context, bmp: Bitmap, kind: String) {
-    val name = "MyView-$kind-report-${LocalDate.now()}.jpg"
+    val name = "Flow-$kind-report-${LocalDate.now()}.jpg"
     try {
         if (Build.VERSION.SDK_INT >= 29) {
             val cv = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, name)
                 put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/MyView")
+                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Flow")
             }
             val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv)
             if (uri == null) throw IllegalStateException("no uri")
             ctx.contentResolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) }
-            Toast.makeText(ctx, "Saved to Pictures/MyView", Toast.LENGTH_LONG).show()
+            Toast.makeText(ctx, "Saved to Pictures/Flow", Toast.LENGTH_LONG).show()
         } else {
             val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: ctx.filesDir
             val f = File(dir, name)
@@ -284,7 +284,7 @@ private fun renderReport(d: ReportData): Bitmap {
     p.typeface = Typeface.create("sans-serif", Typeface.NORMAL)
     p.textSize = 36f
     p.alpha = 220
-    c.drawText("MyView  •  ${d.who}", 56f, 90f, p)
+    c.drawText("Flow  •  ${d.who}", 56f, 90f, p)
     p.alpha = 255
     p.typeface = Typeface.create("sans-serif-black", Typeface.NORMAL)
     p.textSize = 84f
@@ -388,7 +388,7 @@ private fun renderReport(d: ReportData): Bitmap {
     p.textSize = 28f
     p.color = 0xFF9A9DA8.toInt()
     p.textAlign = Paint.Align.CENTER
-    c.drawText("Made with MyView  •  your data stays on your phone", W / 2f, y + 90f, p)
+    c.drawText("Made with Flow  •  your data stays on your phone", W / 2f, y + 90f, p)
     p.textAlign = Paint.Align.LEFT
     return bmp
 }

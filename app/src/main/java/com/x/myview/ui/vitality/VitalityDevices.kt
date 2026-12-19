@@ -312,11 +312,11 @@ fun VitalityDevices(vm: MainViewModel) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Help("1", "Open your watch's own app (Samsung Health, Zepp, Mi Fitness, Garmin Connect, Fitbit, Galaxy Wearable, Wear OS ...).")
                 Help("2", "In its settings turn on “Health Connect” sync and allow it to share steps, heart rate, sleep and calories.")
-                Help("3", "Come back here, tap Health Connect above and allow MyView. Your watch data then fills the rings and widgets.")
+                Help("3", "Come back here, tap Health Connect above and allow Flow. Your watch data then fills the rings and widgets.")
                 Help("4", "For a live heart rate, switch on “heart rate broadcast” on the watch and use the Bluetooth option.")
-                Help("5", "Or tap Scan watch QR code. If the QR holds the watch's Bluetooth address or name, MyView connects to it for live heart rate.")
+                Help("5", "Or tap Scan watch QR code. If the QR holds the watch's Bluetooth address or name, Flow connects to it for live heart rate.")
                 Text(
-                    "Every watch brand uses its own private Bluetooth protocol, so MyView cannot pair with every watch directly. Health Connect is the way they all share data.",
+                    "Every watch brand uses its own private Bluetooth protocol, so Flow cannot pair with every watch directly. Health Connect is the way they all share data.",
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )
@@ -366,8 +366,6 @@ fun VitalityMe(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int) -> Un
                 VRow(Icons.Rounded.Insights, VitalityOrange, "Weekly and monthly report", "Walk, run, water, weight and more as a JPG") { onOpen("report") }
                 VDivider()
                 VRow(Icons.Rounded.MonitorWeight, VitalityGreen, "Body check", "Healthy weight and height for your age") { onOpen("profile") }
-                VDivider()
-                VRow(Icons.Rounded.Bolt, Color(0xFFE63D6B), "Quests", "A new pack every 6 hours for bonus XP") { onOpen("quests") }
                 VDivider()
                 VRow(Icons.Rounded.Groups, VitalityOrange, "Compete rooms", "Walk, run and ride against friends") { onOpen("compete") }
                 VDivider()

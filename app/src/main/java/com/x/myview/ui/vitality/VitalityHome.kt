@@ -188,8 +188,6 @@ fun VitalityHome(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int) -> 
             }
         }
 
-        QuestHomeCard(vm, onOpen, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
-
         // ---- Card grid ----
         Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(

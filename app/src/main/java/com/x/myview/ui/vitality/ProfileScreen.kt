@@ -340,7 +340,7 @@ private fun PrivacyCard() {
             Column {
                 Text("Your data is private", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(
-                    "Your name, birthday, height and weight stay on this phone. MyView never uploads or shares them. They go into a backup file only when you save one yourself, and that file stays with you. If you use the optional AI coach after a run, only that run's distance and time are sent, never your profile.",
+                    "Your name, birthday, height and weight stay on this phone. Flow never uploads or shares them. They go into a backup file only when you save one yourself, and that file stays with you. If you use the optional AI coach after a run, only that run's distance and time are sent, never your profile.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

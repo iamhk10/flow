@@ -141,7 +141,7 @@ private fun renderCard(photo: Bitmap?, gradient: Int, d: ShareData, name: String
     p.color = white
     p.typeface = Typeface.create("sans-serif", Typeface.BOLD)
     p.textSize = 54f
-    c.drawText(name.ifBlank { "MyView" }, 64f, 112f, p)
+    c.drawText(name.ifBlank { "Flow" }, 64f, 112f, p)
     p.typeface = Typeface.create("sans-serif", Typeface.NORMAL)
     p.textSize = 36f
     p.alpha = 210
@@ -228,7 +228,7 @@ private fun renderCard(photo: Bitmap?, gradient: Int, d: ShareData, name: String
     p.typeface = Typeface.create("sans-serif", Typeface.BOLD)
     p.textSize = 34f
     p.color = white
-    c.drawText("MyView", 96f, 1374f, p)
+    c.drawText("Flow", 96f, 1374f, p)
     return bmp
 }
 
