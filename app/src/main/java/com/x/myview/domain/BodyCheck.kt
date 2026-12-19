@@ -90,7 +90,7 @@ fun bodyCheck(p: Profile, weightKg: Float, today: Long): BodyCheck? {
             tips.add("If you stay thin even when you eat well, or feel weak, ask a doctor to check thyroid and nutrition.")
         }
         1 -> {
-            tips.add("Walk 8,000 to 10,000 steps a day. MyView counts them for you.")
+            tips.add("Walk 8,000 to 10,000 steps a day. Flow counts them for you.")
             tips.add("Cut sugary drinks and fried snacks first; keep protein and fibre (dal, sprouts, vegetables) in every meal.")
             tips.add("Aim to lose about 0.25 to 0.5 kg a week. Crash diets bring the weight back.")
             tips.add("Drink water before meals and sleep 7 to 8 hours; poor sleep raises hunger.")

@@ -78,9 +78,6 @@ fun computeAwards(
     today: Long,
     runs: List<RunRecord> = emptyList(),
     weightLogs: Int = 0,
-    bonusXp: Int = 0,
-    questsDone: Int = 0,
-    openStreak: Int = 0,
     profileDone: Boolean = false,
     roomsJoined: Int = 0,
 ): AwardsResult {
@@ -109,7 +106,7 @@ fun computeAwards(
 
     val xp = habitChecks * 10 + waterDays * 30 + stepDays * 30 + workoutDays * 20 +
         (totalReps / 10).toInt() + sleepNights * 5 + moodEntries * 5 + focusTotal / 5 + breathTotal * 10 +
-        (allKm * 10).toInt() + weightLogs * 3 + bonusXp
+        (allKm * 10).toInt() + weightLogs * 3
     val level = levelFor(xp)
     val start = 50 * (level - 1) * (level - 1)
     val end = 50 * level * level
@@ -120,7 +117,7 @@ fun computeAwards(
     val train = "Workout"
     val move = "Run and ride"
     val mind = "Body and mind"
-    val game = "Quests and more"
+    val game = "More"
     val badges = listOf(
         Badge("First tick", "Complete a habit once", "check", habitChecks.toLong(), 1, habit),
         Badge("On a roll", "7 day habit streak", "fire", longestStreak.toLong(), 7, habit),
@@ -155,9 +152,6 @@ fun computeAwards(
         Badge("Deep focus", "Focus for 300 minutes in total", "timer", focusTotal.toLong(), 300, mind),
         Badge("Zen", "Finish 10 breathing sessions", "spa", breathTotal.toLong(), 10, mind),
         Badge("Double goals", "Hit both step and water goals on 10 days", "star", bothDays.toLong(), 10, game),
-        Badge("Quest taker", "Finish 5 quests", "bolt", questsDone.toLong(), 5, game),
-        Badge("Quest master", "Finish 50 quests", "bolt", questsDone.toLong(), 50, game),
-        Badge("Loyal", "Open MyView 7 days in a row", "fire", openStreak.toLong(), 7, game),
         Badge("About me", "Fill in your profile", "heart", if (profileDone) 1 else 0, 1, game),
         Badge("Rival", "Join a compete room", "star", roomsJoined.toLong(), 1, game),
     )
