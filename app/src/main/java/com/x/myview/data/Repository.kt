@@ -7,7 +7,7 @@ import com.x.myview.data.db.HabitLogEntity
 import com.x.myview.data.db.KIND_REPS
 import com.x.myview.data.db.KIND_TIME
 import com.x.myview.data.db.MoodLogEntity
-import com.x.myview.data.db.MyViewDatabase
+import com.x.myview.data.db.FlowDatabase
 import com.x.myview.data.db.SleepLogEntity
 import com.x.myview.data.db.WeightLogEntity
 import androidx.room.withTransaction
@@ -16,7 +16,7 @@ import com.x.myview.util.todayEpochDay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class Repository(private val db: MyViewDatabase) {
+class Repository(private val db: FlowDatabase) {
     private val habitDao = db.habitDao()
     private val exerciseDao = db.exerciseDao()
     private val waterDao = db.waterDao()

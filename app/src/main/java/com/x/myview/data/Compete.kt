@@ -143,7 +143,7 @@ object CompeteStore {
 
     private fun round1(v: Float): Double = Math.round(v * 10.0) / 10.0
 
-    /** Adds the room (if new) and the sender to the board. Returns the room code, or null if the text is not a MyView code. */
+    /** Adds the room (if new) and the sender to the board. Returns the room code, or null if the text is not a Flow code. */
     @Synchronized
     fun importCode(ctx: Context, raw: String): String? {
         init(ctx)

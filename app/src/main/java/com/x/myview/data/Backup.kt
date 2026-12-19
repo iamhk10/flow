@@ -92,7 +92,7 @@ object Backup {
 
     fun toJson(d: BackupData): String {
         val root = JSONObject()
-        root.put("app", "MyView")
+        root.put("app", "Flow")
         root.put("format", FORMAT)
         root.put("exportedAt", System.currentTimeMillis())
         root.put("habits", JSONArray().also { a ->
@@ -137,11 +137,11 @@ object Backup {
         return root.toString(2)
     }
 
-    /** Throws if the text is not a MyView backup. Nothing is written to the database here. */
+    /** Throws if the text is not a Flow backup. Nothing is written to the database here. */
     fun fromJson(text: String): BackupData {
         val root = JSONObject(text)
-        require(root.optString("app") == "MyView") { "This is not a MyView backup file" }
-        require(root.optInt("format", 0) in 1..FORMAT) { "This backup is from a newer version of MyView" }
+        require(root.optString("app") in listOf("Flow", "MyView")) { "This is not a Flow backup file" }
+        require(root.optInt("format", 0) in 1..FORMAT) { "This backup is from a newer version of Flow" }
 
         fun arr(name: String): JSONArray = root.optJSONArray(name) ?: JSONArray()
         fun <T> JSONArray.mapObjects(f: (JSONObject) -> T): List<T> = (0 until length()).map { f(getJSONObject(it)) }

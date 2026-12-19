@@ -6,8 +6,8 @@ import org.json.JSONObject
 
 /**
  * Extra things that are added to the backup file next to the logs: the personal profile (name, nice name, date of
- * birth, height, weight, height history), quest XP and compete rooms. Old backups without them restore fine.
- * The backup file is private to the person who saves it; MyView never uploads it.
+ * birth, height, weight, height history) and compete rooms. Old backups without them restore fine.
+ * The backup file is private to the person who saves it; Flow never uploads it.
  */
 object PersonalBackup {
     fun addTo(ctx: Context, root: JSONObject) {
@@ -19,7 +19,6 @@ object PersonalBackup {
                 .put("heightCm", p.heightCm.toDouble()).put("weightKg", p.weightKg.toDouble()).put("sex", p.sex)
                 .put("heightLog", heights),
         )
-        root.put("quests", QuestStore.toJson(ctx))
         root.put("compete", CompeteStore.toJson(ctx))
     }
 
@@ -36,7 +35,6 @@ object PersonalBackup {
             ProfileStore.restore(ctx, next, o.optJSONArray("heightLog"), today)
             note += ", your profile"
         }
-        root.optJSONObject("quests")?.let { QuestStore.restore(ctx, it) }
         root.optJSONObject("compete")?.let {
             CompeteStore.restore(ctx, it)
             note += " and compete rooms"
