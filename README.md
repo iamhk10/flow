@@ -1,4 +1,4 @@
-# MyView
+# Flow
 
 Habits, workouts and water in one free Android app. No internet access, no ads, all data stays on the phone.
 
@@ -21,12 +21,12 @@ Habits, workouts and water in one free Android app. No internet access, no ads, 
 ## Build the APK (GitHub Actions)
 1. Create a new GitHub repository (public, so anyone can download).
 2. Upload everything from this folder to it (keep the `.github` folder).
-3. Open the **Actions** tab. The workflow "Build MyView APK" runs on every push; download `MyView-apk` from the finished run.
+3. Open the **Actions** tab. The workflow "Build Flow APK" runs on every push; download `Flow-apk` from the finished run.
 
 ## Release with a direct download link
 1. Repo Settings > Actions > General > Workflow permissions > **Read and write**.
 2. Create a tag: `git tag v0.1.0 && git push origin v0.1.0` (or Releases > Draft a new release with tag `v0.1.0`).
-3. The workflow attaches `MyView.apk` to the release.
-4. Direct link: `https://github.com/<user>/<repo>/releases/latest/download/MyView.apk`
+3. The workflow attaches `Flow.apk` to the release.
+4. Direct link: `https://github.com/<user>/<repo>/releases/latest/download/Flow.apk`
 
 The app is signed with the committed `app/myview-debug.keystore`, so a new version installs over the old one.

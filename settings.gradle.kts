@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MyView"
+rootProject.name = "Flow"
 include(":app")
