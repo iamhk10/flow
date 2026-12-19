@@ -129,7 +129,7 @@ fun LaunchIntro(onDone: () -> Unit) {
             }
             Spacer(Modifier.height(26.dp))
             Text(
-                "MyView",
+                "Flow",
                 fontSize = 34.sp,
                 fontWeight = FontWeight.Bold,
                 color = scheme.onBackground,
