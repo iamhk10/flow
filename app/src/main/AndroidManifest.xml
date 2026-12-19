@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- MyView works fully offline. INTERNET is used only by the optional AI coach after a run
+    <!-- Flow works fully offline. INTERNET is used only by the optional AI coach after a run
          (and only when the user has typed a key in Settings); nothing else ever goes online. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -46,19 +46,19 @@
     </queries>
 
     <application
-        android:name=".MyViewApp"
+        android:name=".FlowApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MyView">
+        android:theme="@style/Theme.Flow">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.MyView.Starting"
+            android:theme="@style/Theme.Flow.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
