@@ -4,7 +4,7 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.x.myview.MyViewApp
+import com.x.myview.FlowApp
 import com.x.myview.data.AppSettings
 import com.x.myview.data.Backup
 import com.x.myview.data.BackupData
@@ -39,7 +39,7 @@ import java.time.Duration
 import java.time.LocalDateTime
 
 class MainViewModel(private val app: Application) : AndroidViewModel(app) {
-    private val container = (app as MyViewApp).container
+    private val container = (app as FlowApp).container
     private val repo = container.repository
     private val settingsStore = container.settings
     private val stepTracker = container.stepTracker
@@ -339,7 +339,7 @@ class MainViewModel(private val app: Application) : AndroidViewModel(app) {
                 WidgetUpdater.updateAll(app)
                 "Restored ${data.habits.size} habits, ${data.exercises.size} exercises and ${data.habitLogs.size + data.exerciseLogs.size + data.water.size + data.sleep.size + data.weight.size + data.mood.size} log entries" + (if (data.hasExtras) ", plus steps, focus, breathing and settings" else "") + (if (data.hasRuns) " and ${data.runs.size} runs and walks" else "") + personal + "."
             } catch (e: Exception) {
-                "Restore failed: ${e.message ?: "this is not a MyView backup"}. Your data was not changed."
+                "Restore failed: ${e.message ?: "this is not a Flow backup"}. Your data was not changed."
             }
         }
     }
