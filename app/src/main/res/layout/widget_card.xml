@@ -8,6 +8,6 @@
         android:id="@+id/card_img"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="MyView widget"
+        android:contentDescription="Flow widget"
         android:scaleType="fitCenter" />
 </FrameLayout>
