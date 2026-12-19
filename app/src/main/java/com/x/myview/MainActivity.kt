@@ -9,7 +9,7 @@ import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.x.myview.run.RunTracker
 import com.x.myview.ui.MainViewModel
-import com.x.myview.ui.MyViewRoot
+import com.x.myview.ui.FlowRoot
 import com.x.myview.ui.PendingRoute
 
 class MainActivity : ComponentActivity() {
@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             PendingRoute.route.value = intent?.getStringExtra("route") ?: if (RunTracker.isActive()) "run" else null
         }
-        setContent { MyViewRoot(vm) }
+        setContent { FlowRoot(vm) }
     }
 
     override fun onNewIntent(intent: Intent) {
