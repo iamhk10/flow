@@ -15,8 +15,8 @@ android {
         targetSdk = 34
         versionCode = 11
         versionName = "1.11.0"
-        // Output file becomes MyView-release.apk
-        setProperty("archivesBaseName", "MyView")
+        // Output file becomes Flow-release.apk
+        setProperty("archivesBaseName", "Flow")
     }
 
     // One fixed key, committed to the repo, so every CI build is signed the same way and a new

@@ -1,5 +1,5 @@
-# MyView R8 rules. Room and Compose ship their own consumer rules.
--keep class com.x.myview.MyViewApp { *; }
+# Flow R8 rules. Room and Compose ship their own consumer rules.
+-keep class com.x.myview.FlowApp { *; }
 -dontwarn javax.annotation.**
 -dontwarn org.checkerframework.**
 -dontwarn com.google.errorprone.annotations.**
