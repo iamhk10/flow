@@ -19,7 +19,7 @@ import android.graphics.Typeface
 import android.graphics.SweepGradient
 import android.widget.RemoteViews
 import androidx.compose.ui.graphics.toArgb
-import com.x.myview.MyViewApp
+import com.x.myview.FlowApp
 import com.x.myview.R
 import com.x.myview.data.AppSettings
 import com.x.myview.data.db.HabitEntity
@@ -125,7 +125,7 @@ object WidgetUpdater {
         ) return
 
         if (syncSteps && (summaryIds.isNotEmpty() || stepsIds.isNotEmpty() || ringsIds.isNotEmpty() || todayIds.isNotEmpty() || stepsWeekIds.isNotEmpty())) {
-            val tracker = (app as MyViewApp).container.stepTracker
+            val tracker = (app as FlowApp).container.stepTracker
             if (tracker.isSupported && !tracker.isLive) tracker.readOnce(1500)
         }
         val snap = load(app)
@@ -143,7 +143,7 @@ object WidgetUpdater {
     }
 
     private suspend fun load(ctx: Context): Snapshot {
-        val c = (ctx.applicationContext as MyViewApp).container
+        val c = (ctx.applicationContext as FlowApp).container
         val repo = c.repository
         val today = todayEpochDay()
         val exercises = repo.exercises.first()
@@ -241,7 +241,7 @@ object WidgetUpdater {
         }
         if (snap.planned.isEmpty()) {
             v.setViewVisibility(R.id.h_empty, android.view.View.VISIBLE)
-            v.setTextViewText(R.id.h_empty, "Nothing planned today. Tap to open MyView.")
+            v.setTextViewText(R.id.h_empty, "Nothing planned today. Tap to open Flow.")
         } else {
             v.setViewVisibility(R.id.h_empty, android.view.View.GONE)
         }
@@ -606,7 +606,7 @@ object WidgetUpdater {
             textSize = 24f
             textAlign = Paint.Align.RIGHT
         }
-        canvas.drawText("MyView", w - pad, h - 36f, foot)
+        canvas.drawText("Flow", w - pad, h - 36f, foot)
         return bmp
     }
 
