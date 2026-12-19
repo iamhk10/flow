@@ -442,7 +442,7 @@ private fun ColorScheme.toAmoled(): ColorScheme = copy(
 )
 
 @Composable
-fun MyViewTheme(settings: AppSettings, content: @Composable () -> Unit) {
+fun FlowTheme(settings: AppSettings, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val dark = when (settings.themeMode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
