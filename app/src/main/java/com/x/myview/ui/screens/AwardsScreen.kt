@@ -63,18 +63,17 @@ fun rememberAwards(vm: MainViewModel): AwardsResult {
     val focus by vm.focusMinutes.collectAsState()
     val breath by vm.breathSessions.collectAsState()
     val weights by vm.weightLogs.collectAsState()
-    val quest by com.x.myview.data.QuestStore.state.collectAsState()
     val profile by com.x.myview.data.ProfileStore.profile.collectAsState()
     val compete by com.x.myview.data.CompeteStore.state.collectAsState()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val st by com.x.myview.run.RunTracker.state.collectAsState()
     val runs = remember(st.status, st.record) { com.x.myview.run.RunStore.all(ctx) }
-    return remember(today, settings, habits, habitDone, exercises, exerciseLogs, waterLogs, steps, sleep, moods, focus, breath, weights, quest, profile, compete, runs) {
+    return remember(today, settings, habits, habitDone, exercises, exerciseLogs, waterLogs, steps, sleep, moods, focus, breath, weights, profile, compete, runs) {
         computeAwards(
             habits, habitDone, exercises, exerciseLogs, waterLogs, steps,
             sleep.size, moods.size, focus, breath, settings, today,
-            runs = runs, weightLogs = weights.size, bonusXp = quest.bonusXp, questsDone = quest.totalDone,
-            openStreak = quest.bestOpenStreak, profileDone = !profile.isEmpty, roomsJoined = compete.rooms.size,
+            runs = runs, weightLogs = weights.size,
+            profileDone = !profile.isEmpty, roomsJoined = compete.rooms.size,
         )
     }
 }
@@ -129,7 +128,7 @@ fun AwardsScreen(vm: MainViewModel, onBack: () -> Unit) {
             }
             item {
                 Text(
-                    "Earn XP from habits, water and step goals, workouts, runs, walks and rides, sleep, mood and weight logs, focus, breathing and quests.",
+                    "Earn XP from habits, water and step goals, workouts, runs, walks and rides, sleep, mood and weight logs, focus and breathing.",
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

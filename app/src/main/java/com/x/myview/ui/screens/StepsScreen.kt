@@ -109,7 +109,7 @@ fun StepsScreen(vm: MainViewModel, onBack: () -> Unit, onHistory: () -> Unit = {
                                 fontWeight = FontWeight.SemiBold,
                             )
                             Text(
-                                "Your phone may stop MyView in the background to save battery. Then your steps only catch up when you open the app. Set battery to No restrictions and the number stays live in the app, the notification and the widgets.",
+                                "Your phone may stop Flow in the background to save battery. Then your steps only catch up when you open the app. Set battery to No restrictions and the number stays live in the app, the notification and the widgets.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -239,7 +239,7 @@ fun StepsScreen(vm: MainViewModel, onBack: () -> Unit, onHistory: () -> Unit = {
             ) { Text("Full history, highest and lowest") }
             Box(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
                 Text(
-                    "Steps are counted by your phone's own sensor, even when the app is closed. With Live step counting on (Settings) the count and widget update within seconds; otherwise MyView adds them up every ~15 minutes. Counting starts from the moment you first allow the permission. Distance and calories are rough estimates.",
+                    "Steps are counted by your phone's own sensor, even when the app is closed. With Live step counting on (Settings) the count and widget update within seconds; otherwise Flow adds them up every ~15 minutes. Counting starts from the moment you first allow the permission. Distance and calories are rough estimates.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -202,7 +202,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, section: Int = 0, onOp
                         }
                     }
                     Text(
-                        "Habit reminders are set inside each habit. Android can deliver reminders a few minutes late. If they do not show up on Xiaomi, Oppo, Vivo, Realme or Samsung phones, set MyView battery usage to Unrestricted in the phone's app settings.",
+                        "Habit reminders are set inside each habit. Android can deliver reminders a few minutes late. If they do not show up on Xiaomi, Oppo, Vivo, Realme or Samsung phones, set Flow battery usage to Unrestricted in the phone's app settings.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -216,7 +216,6 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, section: Int = 0, onOp
                     Column(Modifier.padding(8.dp)) {
                         listOf(
                             "profile" to "My profile and body check",
-                            "quests" to "Quests",
                             "compete" to "Compete rooms",
                             "report" to "Weekly and monthly report",
                             "records" to "Personal records",
@@ -242,15 +241,15 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, section: Int = 0, onOp
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Image(
                         painterResource(R.drawable.logo_full),
-                        contentDescription = "MyView logo",
+                        contentDescription = "Flow logo",
                         modifier = Modifier
                             .size(96.dp)
                             .clip(RoundedCornerShape(24.dp)),
                     )
-                    Text("MyView", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text("Flow", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Text("Version ${com.x.myview.util.UpdateChecker.installedVersion(androidx.compose.ui.platform.LocalContext.current)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        "Habits, workouts, water, steps, sleep, weight and mood in one place. Every feature is free. Your data stays on your phone. MyView goes online only to check for updates, and for the AI coach if you add a key.",
+                        "Habits, workouts, water, steps, sleep, weight and mood in one place. Every feature is free. Your data stays on your phone. Flow goes online only to check for updates, and for the AI coach if you add a key.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

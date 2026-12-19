@@ -561,7 +561,7 @@ private fun RunResultBody(rec: RunRecord, points: List<RunPoint>, key: String, b
             onClick = {
                 val text = String.format(
                     Locale.US,
-                    "I %s %s in %s (avg %.1f km/h, pace %s /km) with MyView.",
+                    "I %s %s in %s (avg %.1f km/h, pace %s /km) with Flow.",
                     if (rec.walk) "walked" else if (rec.cycle) "rode" else "ran", distLabel(rec.distanceM), formatDuration(rec.durationSec),
                     speedKmh(rec.avgSpeedMs), paceText(rec.avgSpeedMs),
                 )

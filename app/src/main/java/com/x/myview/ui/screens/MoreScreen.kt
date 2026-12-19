@@ -207,16 +207,16 @@ fun BackupScreen(vm: MainViewModel, onBack: () -> Unit) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Save a backup", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        "Creates one file with your habits, workouts, water, sleep, weight, mood, steps, runs, settings and your personal profile (name, date of birth, height, weight) and compete rooms. The file is private to you and is never uploaded by MyView, so keep it somewhere safe: Drive, send it to yourself, or copy it to a new phone.",
+                        "Creates one file with your habits, workouts, water, sleep, weight, mood, steps, runs, settings and your personal profile (name, date of birth, height, weight) and compete rooms. The file is private to you and is never uploaded by Flow, so keep it somewhere safe: Drive, send it to yourself, or copy it to a new phone.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Button(
-                        onClick = { exportLauncher.launch("myview-backup-${LocalDate.now()}.json") },
+                        onClick = { exportLauncher.launch("flow-backup-${LocalDate.now()}.json") },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Save backup file") }
                     OutlinedButton(
-                        onClick = { csvLauncher.launch("myview-data-${LocalDate.now()}.csv") },
+                        onClick = { csvLauncher.launch("flow-data-${LocalDate.now()}.csv") },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Export as spreadsheet (CSV)") }
                 }
@@ -225,7 +225,7 @@ fun BackupScreen(vm: MainViewModel, onBack: () -> Unit) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Restore from a backup", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        "Pick a MyView backup file. Everything currently in the app is replaced by the file's content.",
+                        "Pick a Flow backup file. Everything currently in the app is replaced by the file's content.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
