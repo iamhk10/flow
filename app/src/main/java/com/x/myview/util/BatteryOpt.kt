@@ -16,14 +16,14 @@ object BatteryOpt {
         return pm.isIgnoringBatteryOptimizations(ctx.packageName)
     }
 
-    /** The system dialog that asks to allow MyView to run without battery limits. */
+    /** The system dialog that asks to allow Flow to run without battery limits. */
     fun requestIntent(ctx: Context): Intent =
         Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + ctx.packageName))
 
     /** Fallback: the list of all apps with battery optimisation. */
     fun listIntent(): Intent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
 
-    /** MyView's own app info page (battery, autostart and permissions live behind it). */
+    /** Flow's own app info page (battery, autostart and permissions live behind it). */
     fun appInfoIntent(ctx: Context): Intent =
         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName))
 }

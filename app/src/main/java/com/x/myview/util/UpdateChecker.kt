@@ -19,11 +19,11 @@ data class UpdateInfo(
 
 /**
  * Looks at the latest GitHub Release once in a while (at most every 6 hours) and tells the app when its tag is
- * newer than the installed version. This is the only thing in MyView that goes online by itself, and it only
+ * newer than the installed version. This is the only thing in Flow that goes online by itself, and it only
  * asks for public release info; nothing about the person is sent.
  */
 object UpdateChecker {
-    private const val OWNER_REPO = "iamhk10/MyView"
+    private const val OWNER_REPO = "iamhk10/Flow"
     private const val PREFS = "myview_update"
     private const val EVERY_MS = 6L * 60 * 60 * 1000
 
@@ -58,7 +58,7 @@ object UpdateChecker {
             conn.connectTimeout = 8000
             conn.readTimeout = 8000
             conn.setRequestProperty("Accept", "application/vnd.github+json")
-            conn.setRequestProperty("User-Agent", "MyView-App")
+            conn.setRequestProperty("User-Agent", "Flow-App")
             if (conn.responseCode != 200) {
                 conn.disconnect()
                 return@withContext null
