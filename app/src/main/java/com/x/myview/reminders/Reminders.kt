@@ -11,7 +11,7 @@ import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.x.myview.MainActivity
-import com.x.myview.MyViewApp
+import com.x.myview.FlowApp
 import com.x.myview.R
 import com.x.myview.data.db.HabitEntity
 import com.x.myview.di.AppContainer
@@ -58,7 +58,7 @@ object Reminders {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private fun container(ctx: Context): AppContainer = (ctx.applicationContext as MyViewApp).container
+    private fun container(ctx: Context): AppContainer = (ctx.applicationContext as FlowApp).container
 
     // ---------- Channels ----------
 
