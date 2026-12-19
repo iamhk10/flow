@@ -6,7 +6,7 @@ class QrPairResult(val address: String?, val name: String?)
 /**
  * Reads the text of a scanned QR code and pulls out a Bluetooth address (AA:BB:CC:DD:EE:FF, AA-BB-..., or 12 hex digits)
  * or a device name (name=..., device=..., or a short plain text). There is no single standard for watch QR codes, so
- * MyView only understands these common shapes.
+ * Flow only understands these common shapes.
  */
 object QrPair {
     private val MAC = Regex("(?<![0-9A-Fa-f])([0-9A-Fa-f]{2}[:\\-]){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f])")

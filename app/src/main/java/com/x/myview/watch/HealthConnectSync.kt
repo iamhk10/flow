@@ -25,7 +25,7 @@ import java.time.ZoneId
  * Reads what a smart watch has written to Health Connect (Android's shared health store).
  *
  * Almost every watch brand (Samsung, Google Pixel / Fitbit, Garmin, Xiaomi / Zepp, Huawei, Oppo, OnePlus,
- * Noise, boAt, Wear OS ...) can push its data there from its own app. MyView then only reads it. This is
+ * Noise, boAt, Wear OS ...) can push its data there from its own app. Flow then only reads it. This is
  * read-only: nothing is ever written back and nothing leaves the phone.
  */
 object HealthConnectSync {
@@ -139,7 +139,7 @@ object HealthConnectSync {
             WatchStore.applyHealthConnect(ctx, steps, kcal, dist, sleep, exMin, weight, hr)
             null
         } catch (e: SecurityException) {
-            "Permission missing: open Health Connect and allow MyView."
+            "Permission missing: open Health Connect and allow Flow."
         } catch (e: Exception) {
             "Could not read Health Connect (${e.javaClass.simpleName})."
         }
