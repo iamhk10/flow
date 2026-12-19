@@ -11,7 +11,7 @@ import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.x.myview.MyViewApp
+import com.x.myview.FlowApp
 import com.x.myview.R
 import com.x.myview.reminders.Reminders
 import com.x.myview.util.formatSteps
@@ -43,7 +43,7 @@ class StepService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        val c = (application as MyViewApp).container
+        val c = (application as FlowApp).container
         Reminders.ensureChannels(this)
         try {
             val note = buildNotification(c.stepTracker.stepsFor(todayEpochDay()), c.settings.settings.value.stepGoal)
@@ -75,7 +75,7 @@ class StepService : Service() {
     }
 
     private suspend fun refresh(force: Boolean) {
-        val c = (application as MyViewApp).container
+        val c = (application as FlowApp).container
         val day = todayEpochDay()
         val n = c.stepTracker.stepsFor(day)
         if (!force && n == shown && day == shownDay) return
@@ -133,7 +133,7 @@ class StepService : Service() {
 
     override fun onDestroy() {
         running = false
-        (application as MyViewApp).container.stepTracker.stopLive(StepTracker.OWNER_SERVICE)
+        (application as FlowApp).container.stepTracker.stopLive(StepTracker.OWNER_SERVICE)
         job?.cancel()
         scope.cancel()
         super.onDestroy()
@@ -151,7 +151,7 @@ class StepService : Service() {
         fun startIfEnabled(ctx: Context) {
             val app = ctx.applicationContext
             try {
-                val c = (app as MyViewApp).container
+                val c = (app as FlowApp).container
                 if (!c.stepTracker.isSupported || !c.stepTracker.hasPermission()) return
                 if (!c.settings.settings.value.liveSteps) return
                 ContextCompat.startForegroundService(app, Intent(app, StepService::class.java))
