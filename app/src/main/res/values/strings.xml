@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MyView</string>
+    <string name="app_name">Flow</string>
     <string name="widget_habits_desc">Today\'s habits. Tap a circle to tick it.</string>
     <string name="widget_water_desc">Water progress with a quick add button.</string>
     <string name="widget_streak_desc">Your day streak and the last 7 days at a glance.</string>
@@ -19,8 +19,8 @@
     <string name="widget_today_desc">Greeting, date, streak and four progress bars for your day.</string>
     <string name="widget_runweek_desc">Your run and walk distance for the last 7 days as bars.</string>
     <string name="widget_stepsweek_desc">Your steps for the last 7 days with the daily goal line.</string>
-    <string name="widget_rings_name">MyView Rings</string>
-    <string name="widget_today_name">MyView Today</string>
-    <string name="widget_runweek_name">MyView Run week</string>
-    <string name="widget_stepsweek_name">MyView Steps week</string>
+    <string name="widget_rings_name">Flow Rings</string>
+    <string name="widget_today_name">Flow Today</string>
+    <string name="widget_runweek_name">Flow Run week</string>
+    <string name="widget_stepsweek_name">Flow Steps week</string>
 </resources>
