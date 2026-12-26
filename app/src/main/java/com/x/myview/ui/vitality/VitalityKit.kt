@@ -141,7 +141,7 @@ fun VTitle(title: String, sub: String? = null, actions: @Composable () -> Unit =
         ) { Icon(androidx.compose.material.icons.Icons.Rounded.Menu, "Menu", tint = scheme.onSurface, modifier = Modifier.size(22.dp)) }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            if (sub != null) Text(sub.uppercase(), fontSize = 11.sp, letterSpacing = 1.4.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, color = scheme.onSurfaceVariant, maxLines = 1)
+            if (sub != null) Text(sub.uppercase(), fontSize = 11.sp, letterSpacing = 1.4.sp, color = scheme.onSurfaceVariant, maxLines = 1)
             Text(title, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = scheme.onBackground, maxLines = 1)
         }
         actions()

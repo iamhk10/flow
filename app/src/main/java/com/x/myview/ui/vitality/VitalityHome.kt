@@ -179,10 +179,14 @@ fun VitalityHome(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int) -> 
                         color = Color.White.copy(alpha = 0.6f),
                         fontSize = 11.sp,
                         letterSpacing = 1.6.sp,
-                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                     )
                     Spacer(Modifier.height(12.dp))
-                    com.x.myview.ui.components.DotText(rings.steps.toString(), pitch = 8.dp, color = Color.White)
+                    Text(
+                        formatSteps(rings.steps),
+                        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 56.sp, fontWeight = FontWeight.Bold),
+                        color = Color.White,
+                        maxLines = 1,
+                    )
                     Spacer(Modifier.height(16.dp))
                     androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(8.dp)) {
                         val n = 30

@@ -461,11 +461,11 @@ private fun RunLive(st: RunState, onToggle: () -> Unit, onFinish: () -> Unit) {
                 },
             contentAlignment = Alignment.Center,
         ) {
-            val clock = formatDuration(st.elapsedSec)
-            com.x.myview.ui.components.DotText(
-                clock,
-                pitch = if (clock.length > 5) 5.dp else 7.dp,
+            Text(
+                formatDuration(st.elapsedSec),
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 64.sp, fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
             )
         }
 
