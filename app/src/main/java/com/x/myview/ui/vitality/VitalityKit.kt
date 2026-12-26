@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,14 +48,15 @@ import com.x.myview.ui.components.bounceClick
 fun VCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(24.dp),
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
     content: @Composable () -> Unit,
 ) {
     Box(
         modifier
             .then(if (onClick != null) Modifier.bounceClick(onClick) else Modifier)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape),
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
     ) { content() }
 }
 
@@ -139,7 +141,7 @@ fun VTitle(title: String, sub: String? = null, actions: @Composable () -> Unit =
         ) { Icon(androidx.compose.material.icons.Icons.Rounded.Menu, "Menu", tint = scheme.onSurface, modifier = Modifier.size(22.dp)) }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1)
+            if (sub != null) Text(sub.uppercase(), fontSize = 11.sp, letterSpacing = 1.4.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, color = scheme.onSurfaceVariant, maxLines = 1)
             Text(title, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = scheme.onBackground, maxLines = 1)
         }
         actions()
@@ -148,10 +150,7 @@ fun VTitle(title: String, sub: String? = null, actions: @Composable () -> Unit =
             Modifier
                 .size(42.dp)
                 .bounceClick { menus(2) }
-                .background(
-                    androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFFFB020), Color(0xFFFF5A1F), Color(0xFFE63D6B))),
-                    CircleShape,
-                ),
+                .background(com.x.myview.ui.theme.NothingRed, CircleShape),
             contentAlignment = Alignment.Center,
         ) { Icon(androidx.compose.material.icons.Icons.Rounded.AutoAwesome, "Controls", tint = Color.White, modifier = Modifier.size(22.dp)) }
     }

@@ -79,6 +79,7 @@ import com.x.myview.ui.theme.VitalityBlue
 import com.x.myview.ui.theme.VitalityGreen
 import com.x.myview.ui.theme.VitalityOrange
 import com.x.myview.ui.theme.VitalityRed
+import com.x.myview.ui.theme.VitalityViolet
 import com.x.myview.util.UpdateChecker
 import com.x.myview.util.UpdateInfo
 import com.x.myview.util.formatSleep
@@ -299,7 +300,7 @@ fun VitalityDevices(vm: MainViewModel) {
                     VDivider()
                     VRow(Icons.Rounded.Place, VitalityGreen, "Distance", null, String.format(Locale.US, "%.2f km", watch.distM / 1000f))
                     VDivider()
-                    VRow(Icons.Rounded.Bedtime, Color(0xFF7C5CFF), "Sleep", null, if (watch.sleepMin > 0) formatSleep(watch.sleepMin) else "--")
+                    VRow(Icons.Rounded.Bedtime, VitalityViolet, "Sleep", null, if (watch.sleepMin > 0) formatSleep(watch.sleepMin) else "--")
                     VDivider()
                     VRow(Icons.Rounded.FitnessCenter, VitalityRed, "Workout time", null, "${watch.exerciseMin} min")
                 }
@@ -388,7 +389,7 @@ fun VitalityMe(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int) -> Un
                 VDivider()
                 VRow(Icons.Rounded.DirectionsRun, VitalityGreen, "Steps", "Live count and history") { onOpen("steps") }
                 VDivider()
-                VRow(Icons.Rounded.Bedtime, Color(0xFF7C5CFF), "Sleep", "Last night and trends") { onOpen("sleep") }
+                VRow(Icons.Rounded.Bedtime, VitalityViolet, "Sleep", "Last night and trends") { onOpen("sleep") }
                 VDivider()
                 VRow(Icons.Rounded.MonitorWeight, VitalityGreen, "Weight", "Log and goal") { onOpen("weight") }
                 VDivider()

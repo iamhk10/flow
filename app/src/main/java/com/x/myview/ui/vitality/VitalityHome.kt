@@ -52,9 +52,11 @@ import com.x.myview.ui.components.bounceClick
 import com.x.myview.ui.components.staggerIn
 import com.x.myview.ui.theme.LocalBottomInset
 import com.x.myview.ui.theme.VitalityAmber
+import com.x.myview.ui.theme.VitalityBlue
 import com.x.myview.ui.theme.VitalityGreen
 import com.x.myview.ui.theme.VitalityOrange
 import com.x.myview.ui.theme.VitalityRed
+import com.x.myview.ui.theme.VitalityViolet
 import com.x.myview.util.formatMl
 import com.x.myview.util.formatSleep
 import com.x.myview.util.formatSteps
@@ -160,6 +162,50 @@ fun VitalityHome(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int) -> 
             }
         }
 
+        // ---- Nothing-style steps hero: dot-matrix number and a dotted progress line ----
+        run {
+            val goal = rings.stepGoal.coerceAtLeast(1)
+            val frac = (rings.steps.toFloat() / goal).coerceIn(0f, 1f)
+            androidx.compose.foundation.layout.Box(
+                Modifier
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .fillMaxWidth()
+                    .staggerIn(0)
+                    .background(com.x.myview.ui.theme.nothingHeroBrush(), androidx.compose.foundation.shape.RoundedCornerShape(28.dp)),
+            ) {
+                Column(Modifier.padding(20.dp)) {
+                    Text(
+                        "STEPS TODAY",
+                        color = Color.White.copy(alpha = 0.6f),
+                        fontSize = 11.sp,
+                        letterSpacing = 1.6.sp,
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    com.x.myview.ui.components.DotText(rings.steps.toString(), pitch = 8.dp, color = Color.White)
+                    Spacer(Modifier.height(16.dp))
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(8.dp)) {
+                        val n = 30
+                        val step = size.width / n
+                        for (i in 0 until n) {
+                            val on = (i + 1) / n.toFloat() <= frac + 0.0001f
+                            drawCircle(
+                                if (on) com.x.myview.ui.theme.NothingRed else Color.White.copy(alpha = 0.18f),
+                                3.dp.toPx(),
+                                androidx.compose.ui.geometry.Offset(step * i + step / 2f, size.height / 2f),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "goal " + formatSteps(rings.stepGoal) + "  •  " + (frac * 100).toInt() + "%",
+                        color = Color.White.copy(alpha = 0.7f),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+        }
+
         // ---- Rings card ----
         VCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().staggerIn(0), onClick = { onOpen("history:steps") }) {
             Column(Modifier.padding(18.dp)) {
@@ -213,14 +259,14 @@ fun VitalityHome(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int) -> 
                 zigzag = true,
             ) { onGoTab(7) }
             StatCard(
-                "Sleep analysis", Icons.Rounded.Bedtime, Color(0xFF7C5CFF),
+                "Sleep analysis", Icons.Rounded.Bedtime, VitalityViolet,
                 if (sleepMin > 0) formatSleep(sleepMin) else "--", "last night",
                 Modifier.weight(1f).staggerIn(4),
             ) { onOpen("sleep") }
         }
         Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(
-                "Water", Icons.Rounded.WaterDrop, Color(0xFF3B82F6),
+                "Water", Icons.Rounded.WaterDrop, VitalityBlue,
                 formatMl(waterTotal(water, today)), "of ${formatMl(settings.waterGoalMl)}",
                 Modifier.weight(1f).staggerIn(5),
             ) { onGoTab(3) }

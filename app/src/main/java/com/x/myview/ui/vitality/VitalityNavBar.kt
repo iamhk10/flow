@@ -3,7 +3,10 @@ package com.x.myview.ui.vitality
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,7 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -52,15 +55,15 @@ fun vitalityPos(tab: Int): Int = when (tab) {
     else -> 0
 }
 
-/** Flat white bar with four tabs; the chosen one turns orange. */
+/** Flat almond bar with four tabs; the chosen one turns orange. */
 @Composable
 fun VitalityNavBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
     Column(
         modifier
             .fillMaxWidth()
-            .shadow(14.dp, shape, clip = false)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .navigationBarsPadding(),
     ) {
         Row(
@@ -82,6 +85,8 @@ fun VitalityNavBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = 
                     Icon(t.icon, t.label, tint = tint, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(3.dp))
                     Text(t.label, color = tint, fontSize = 12.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium)
+                    Spacer(Modifier.height(3.dp))
+                    Box(Modifier.size(4.dp).background(if (on) VitalityOrange else Color.Transparent, CircleShape))
                 }
             }
         }
