@@ -359,9 +359,9 @@ fun FastingScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             ProgressRing(progress.coerceIn(0f, 1f), size = 220.dp, stroke = 16.dp, color = VitalityOrange) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    com.x.myview.ui.components.DotText(
-                        if (fasting) String.format(java.util.Locale.US, "%d:%02d", elapsedMin / 60, elapsedMin % 60) else "$goalH:00",
-                        pitch = 7.dp,
+                    Text(
+                        if (fasting) "${elapsedMin / 60}h ${elapsedMin % 60}m" else "${goalH}h",
+                        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 38.sp, fontWeight = FontWeight.Bold),
                         color = scheme.onSurface,
                     )
                     Text(if (fasting) "of ${goalH}h goal" else "goal", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
