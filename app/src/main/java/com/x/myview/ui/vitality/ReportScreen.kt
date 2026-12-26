@@ -274,10 +274,10 @@ private fun renderReport(d: ReportData): Bitmap {
     val bmp = Bitmap.createBitmap(W, height, Bitmap.Config.ARGB_8888)
     val c = Canvas(bmp)
     val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    c.drawColor(0xFFF4F5F7.toInt())
+    c.drawColor(0xFFF1E7D5.toInt())
 
     // Header
-    p.shader = LinearGradient(0f, 0f, W.toFloat(), 330f, intArrayOf(0xFFFF9A3D.toInt(), 0xFFFF5A1F.toInt(), 0xFFE63D6B.toInt()), null, Shader.TileMode.CLAMP)
+    p.shader = LinearGradient(0f, 0f, W.toFloat(), 330f, intArrayOf(0xFF1B1A17.toInt(), 0xFF2E2B26.toInt()), null, Shader.TileMode.CLAMP)
     c.drawRect(0f, 0f, W.toFloat(), 330f, p)
     p.shader = null
     p.color = 0xFFFFFFFF.toInt()
@@ -312,13 +312,13 @@ private fun renderReport(d: ReportData): Bitmap {
         Triple("STEPS", String.format(Locale.US, "%,d", d.stepsTotal), "avg ${String.format(Locale.US, "%,d", d.stepsAvg)} a day") to 0xFFFF7A1A.toInt(),
         Triple("BEST DAY", String.format(Locale.US, "%,d", d.bestSteps), d.bestLabel) to 0xFFFFB020.toInt(),
         Triple("DISTANCE", "${fmt1(totalKm)} km", "${d.sessions} sessions") to 0xFF2ECC71.toInt(),
-        Triple("AVG SPEED", if (d.avgKmh > 0f) "${fmt1(d.avgKmh)} km/h" else "--", if (d.bestPaceSec > 0) "best pace ${d.bestPaceSec / 60}:${String.format(Locale.US, "%02d", d.bestPaceSec % 60)} /km" else "walk, run or ride") to 0xFF3B82F6.toInt(),
+        Triple("AVG SPEED", if (d.avgKmh > 0f) "${fmt1(d.avgKmh)} km/h" else "--", if (d.bestPaceSec > 0) "best pace ${d.bestPaceSec / 60}:${String.format(Locale.US, "%02d", d.bestPaceSec % 60)} /km" else "walk, run or ride") to 0xFF4A6FA5.toInt(),
         Triple("WALK / RUN / RIDE", "${fmt1(d.walkKm)} / ${fmt1(d.runKm)} / ${fmt1(d.rideKm)}", "kilometres") to 0xFF14A653.toInt(),
-        Triple("WATER", String.format(Locale.US, "%.1f L", d.waterTotal / 1000f), "avg ${d.waterAvg} ml a day") to 0xFF3B82F6.toInt(),
-        Triple("WEIGHT", weightValue, weightSub) to 0xFF7C5CFF.toInt(),
-        Triple("HEIGHT", heightValue, heightSub) to 0xFFE63D6B.toInt(),
-        Triple("BMI", if (d.bmi > 0f) fmt1(d.bmi) else "--", d.bmiLabel.ifBlank { "Add height and weight" }) to 0xFFFF5A1F.toInt(),
-        Triple("SLEEP", if (d.sleepAvgMin > 0) formatSleep(d.sleepAvgMin) else "--", if (d.sleepAvgMin > 0) "average a night" else "Log your sleep") to 0xFF7C5CFF.toInt(),
+        Triple("WATER", String.format(Locale.US, "%.1f L", d.waterTotal / 1000f), "avg ${d.waterAvg} ml a day") to 0xFF4A6FA5.toInt(),
+        Triple("WEIGHT", weightValue, weightSub) to 0xFF6C5FA7.toInt(),
+        Triple("HEIGHT", heightValue, heightSub) to 0xFFB5443A.toInt(),
+        Triple("BMI", if (d.bmi > 0f) fmt1(d.bmi) else "--", d.bmiLabel.ifBlank { "Add height and weight" }) to 0xFFD71921.toInt(),
+        Triple("SLEEP", if (d.sleepAvgMin > 0) formatSleep(d.sleepAvgMin) else "--", if (d.sleepAvgMin > 0) "average a night" else "Log your sleep") to 0xFF6C5FA7.toInt(),
     )
     val cw = (W - 56f * 2 - 24f) / 2f
     var y = 370f
@@ -327,7 +327,7 @@ private fun renderReport(d: ReportData): Bitmap {
         val x = 56f + col * (cw + 24f)
         val row = i / 2
         val top = y + row * (cardH + 24f)
-        p.color = 0xFFFFFFFF.toInt()
+        p.color = 0xFFFBF7EE.toInt()
         c.drawRoundRect(RectF(x, top, x + cw, top + cardH), 36f, 36f, p)
         p.color = color
         c.drawRoundRect(RectF(x + 26f, top + 28f, x + 34f, top + 64f), 4f, 4f, p)
@@ -349,11 +349,11 @@ private fun renderReport(d: ReportData): Bitmap {
     // Steps chart
     y = chartCard(c, p, y, "Steps each day", d.labels, d.steps, d.stepGoal, 0xFFFF7A1A.toInt(), 480f)
     y += 30f
-    y = chartCard(c, p, y, "Water each day (ml)", d.labels, d.water, d.waterGoal, 0xFF3B82F6.toInt(), 420f)
+    y = chartCard(c, p, y, "Water each day (ml)", d.labels, d.water, d.waterGoal, 0xFF4A6FA5.toInt(), 420f)
 
     if (d.runs.isNotEmpty()) {
         y += 30f
-        p.color = 0xFFFFFFFF.toInt()
+        p.color = 0xFFFBF7EE.toInt()
         val boxH = 110f + d.runs.size * 92f
         c.drawRoundRect(RectF(56f, y, W - 56f, y + boxH), 36f, 36f, p)
         p.typeface = Typeface.create("sans-serif", Typeface.BOLD)
@@ -377,7 +377,7 @@ private fun renderReport(d: ReportData): Bitmap {
             p.textAlign = Paint.Align.RIGHT
             p.typeface = Typeface.create("sans-serif", Typeface.BOLD)
             p.textSize = 30f
-            p.color = 0xFFFF5A1F.toInt()
+            p.color = 0xFFD71921.toInt()
             c.drawText(formatDuration(r.durationSec) + "  •  " + fmt1(r.avgSpeedMs * 3.6f) + " km/h", W - 90f, ry + 50f, p)
             p.textAlign = Paint.Align.LEFT
         }
@@ -405,7 +405,7 @@ private fun fitSize(p: Paint, text: String, maxW: Float, start: Float): Float {
 
 /** A white card with a bar chart, a dashed goal line and a small label under each bar. Returns the bottom edge. */
 private fun chartCard(c: Canvas, p: Paint, top: Float, title: String, labels: List<String>, values: List<Int>, goal: Int, color: Int, h: Float): Float {
-    p.color = 0xFFFFFFFF.toInt()
+    p.color = 0xFFFBF7EE.toInt()
     c.drawRoundRect(RectF(56f, top, W - 56f, top + h), 36f, 36f, p)
     p.typeface = Typeface.create("sans-serif", Typeface.BOLD)
     p.textSize = 36f

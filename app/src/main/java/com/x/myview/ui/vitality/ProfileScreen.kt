@@ -86,13 +86,22 @@ fun ProfileHero(profile: Profile, weightKg: Float, today: Long, onClick: () -> U
             .fillMaxWidth()
             .bounceClick(onClick)
             .background(
-                Brush.linearGradient(listOf(Color(0xFFFF9A3D), Color(0xFFFF5A1F), Color(0xFFE63D6B), Color(0xFF7C5CFF))),
+                com.x.myview.ui.theme.nothingHeroBrush(),
                 RoundedCornerShape(30.dp),
             ),
     ) {
         Canvas(Modifier.matchParentSize()) {
-            drawCircle(Color.White.copy(alpha = 0.10f), size.height * 0.8f, Offset(size.width * 0.95f, size.height * 0.05f))
-            drawCircle(Color.White.copy(alpha = 0.08f), size.height * 0.5f, Offset(size.width * 0.75f, size.height * 1.0f))
+            val pitch = 12.dp.toPx()
+            var yy = pitch / 2
+            while (yy < size.height) {
+                var xx = size.width * 0.55f
+                while (xx < size.width) {
+                    drawCircle(Color.White.copy(alpha = 0.10f), 1.6.dp.toPx(), Offset(xx, yy))
+                    xx += pitch
+                }
+                yy += pitch
+            }
+            drawCircle(com.x.myview.ui.theme.NothingRed, 5.dp.toPx(), Offset(size.width - 22.dp.toPx(), 22.dp.toPx()))
         }
         Column(Modifier.padding(22.dp)) {
             Text(

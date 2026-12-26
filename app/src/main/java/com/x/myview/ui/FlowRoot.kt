@@ -373,10 +373,7 @@ private fun TabsHost(
                     .size(58.dp)
                     .shadow(10.dp, androidx.compose.foundation.shape.CircleShape)
                     .bounceClick { showAdd = true }
-                    .background(
-                        androidx.compose.ui.graphics.Brush.linearGradient(listOf(androidx.compose.ui.graphics.Color(0xFFFF9A3D), androidx.compose.ui.graphics.Color(0xFFE63D6B))),
-                        androidx.compose.foundation.shape.CircleShape,
-                    ),
+                    .background(com.x.myview.ui.theme.NothingRed, androidx.compose.foundation.shape.CircleShape),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Rounded.Add, "Quick add", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(30.dp)) }
         } else if (health) {

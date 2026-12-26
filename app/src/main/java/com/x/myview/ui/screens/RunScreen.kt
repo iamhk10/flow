@@ -287,32 +287,35 @@ private fun RunSetup(vm: MainViewModel, kg: Float, geminiKey: String) {
             RunGoal.TIME -> {
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                     ChipFlow {
-                        listOf(1, 2, 5, 10, 15, 20, 30, 45, 60).forEach { m -> ChoiceChip("$m min", minutes == m, { minutes = m }) }
+                        listOf(1, 2, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180).forEach { m -> ChoiceChip("$m min", minutes == m, { minutes = m }) }
                     }
                 }
                 Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
                     // 1 minute steps while short (sprints, intervals), 5 minute steps after 10.
                     Stepper(
                         "$minutes min",
-                        { minutes = (if (minutes <= 10) minutes - 1 else minutes - 5).coerceAtLeast(1) },
-                        { minutes = (if (minutes < 10) minutes + 1 else minutes + 5).coerceAtMost(180) },
+                        { minutes = (if (minutes <= 10) minutes - 1 else if (minutes <= 120) minutes - 5 else minutes - 15).coerceAtLeast(1) },
+                        { minutes = (if (minutes < 10) minutes + 1 else if (minutes < 120) minutes + 5 else minutes + 15).coerceAtMost(MAX_GOAL_MIN) },
                     )
                 }
+                MinutesEntry(minutes) { minutes = it }
             }
             RunGoal.DISTANCE -> {
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                     ChipFlow {
-                        listOf(50, 100, 200, 400, 1000, 2000, 3000, 5000, 10000).forEach { m ->
-                            ChoiceChip(goalDistText(m), distM == m, { distM = m })
+                        listOf(50, 100, 200, 400, 1000, 2000, 3000, 5000, 10000, 21097, 42195, 50000, 100000).forEach { m ->
+                            ChoiceChip(distChipLabel(m), distM == m, { distM = m })
                         }
                     }
                 }
+                DistanceEntry(distM) { distM = it }
+                FavouriteDistances(distM) { distM = it }
                 Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
-                    // 50 m steps up to 1 km (sprints), then 500 m steps.
+                    // 50 m steps up to 1 km (sprints), 500 m up to 10 km, 1 km up to 100 km, then 5 km.
                     Stepper(
                         goalDistText(distM),
-                        { distM = (if (distM <= 1000) distM - 50 else distM - 500).coerceAtLeast(50) },
-                        { distM = (if (distM < 1000) distM + 50 else distM + 500).coerceAtMost(42000) },
+                        { distM = (distM - distStep(distM, up = false)).coerceAtLeast(MIN_GOAL_M) },
+                        { distM = (distM + distStep(distM, up = true)).coerceAtMost(MAX_GOAL_M) },
                     )
                 }
             }
@@ -458,16 +461,22 @@ private fun RunLive(st: RunState, onToggle: () -> Unit, onFinish: () -> Unit) {
                 },
             contentAlignment = Alignment.Center,
         ) {
-            Text(formatDuration(st.elapsedSec), fontSize = 72.sp, fontWeight = FontWeight.Bold)
+            val clock = formatDuration(st.elapsedSec)
+            com.x.myview.ui.components.DotText(
+                clock,
+                pitch = if (clock.length > 5) 5.dp else 7.dp,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
         }
 
         if (st.goal != RunGoal.FREE && st.goalValue > 0) {
             val p = if (st.goal == RunGoal.TIME) st.elapsedSec.toFloat() / st.goalValue else st.distanceM / st.goalValue
-            LinearProgressIndicator(progress = { p.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            DotProgress(p.coerceIn(0f, 1f), Modifier.fillMaxWidth().height(10.dp))
             Spacer(Modifier.height(4.dp))
             Text(
-                if (st.goal == RunGoal.TIME) "Target ${formatDuration(st.goalValue)}"
-                else "Target " + goalDistText(st.goalValue),
+                if (st.goal == RunGoal.TIME) "Target ${formatDuration(st.goalValue)}  •  ${formatDuration((st.goalValue - st.elapsedSec).coerceAtLeast(0))} to go"
+                else "Target " + goalDistText(st.goalValue) + "  •  " +
+                    (if (st.distanceM >= st.goalValue) "reached" else goalDistText((st.goalValue - st.distanceM).toInt().coerceAtLeast(0)) + " to go"),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -658,5 +667,151 @@ private fun RunRoute(points: List<RunPoint>, color: Color, modifier: Modifier = 
         drawPath(path, color, style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         drawCircle(color.copy(alpha = 0.45f), radius = 8.dp.toPx(), center = pt(0))
         drawCircle(color, radius = 6.dp.toPx(), center = pt(points.size - 1))
+    }
+}
+
+const val MIN_GOAL_M = 10
+const val MAX_GOAL_M = 1_000_000
+
+private fun distChipLabel(m: Int): String = when (m) {
+    21097 -> "Half marathon"
+    42195 -> "Marathon"
+    else -> goalDistText(m)
+}
+
+private fun distStep(m: Int, up: Boolean): Int {
+    val edge = if (up) m else m - 1
+    return when {
+        edge < 1000 -> 50
+        edge < 10000 -> 500
+        edge < 100000 -> 1000
+        else -> 5000
+    }
+}
+
+private fun parseDistance(text: String, meters: Boolean): Int? {
+    val v = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
+    if (v <= 0.0 || v.isNaN() || v.isInfinite()) return null
+    return (if (meters) v else v * 1000.0).coerceAtMost(2_000_000.0).toInt()
+}
+
+/** Type the exact distance you want to cover, in km or metres, up to 1000 km. */
+@Composable
+private fun DistanceEntry(distM: Int, onChange: (Int) -> Unit) {
+    var meters by rememberSaveable { mutableStateOf(false) }
+    var text by rememberSaveable { mutableStateOf("") }
+    // Keep the box in step with the chips and the +/- buttons.
+    LaunchedEffect(distM, meters) {
+        if (parseDistance(text, meters) != distM) {
+            text = if (meters) distM.toString() else String.format(Locale.US, "%.2f", distM / 1000f).trimEnd('0').trimEnd('.')
+        }
+    }
+    val parsed = parseDistance(text, meters)
+    val tooFar = parsed != null && parsed > MAX_GOAL_M
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.material3.OutlinedTextField(
+                value = text,
+                onValueChange = { t ->
+                    val clean = t.filter { it.isDigit() || it == '.' || it == ',' }.take(9)
+                    text = clean
+                    parseDistance(clean, meters)?.let { onChange(it.coerceIn(MIN_GOAL_M, MAX_GOAL_M)) }
+                },
+                label = { Text("Type the distance to cover") },
+                singleLine = true,
+                isError = tooFar,
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal),
+                modifier = Modifier.weight(1f),
+            )
+            ChoiceChip("km", !meters, { meters = false })
+            ChoiceChip("m", meters, { meters = true })
+        }
+        Text(
+            if (tooFar) "The longest target is 1000 km, so that is what will be used."
+            else "Any distance from 10 m to 1000 km, for example 7.5 km for a long walk or 120 km for a ride.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+
+/** Longest timer target: 12 hours, for ultra runs and long rides. */
+private const val MAX_GOAL_MIN = 720
+
+/** A row of dots that fill up in red as the target gets closer (the Nothing way of showing progress). */
+@Composable
+private fun DotProgress(progress: Float, modifier: Modifier = Modifier) {
+    val on = MaterialTheme.colorScheme.primary
+    val off = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f)
+    androidx.compose.foundation.Canvas(modifier) {
+        val n = 32
+        val step = size.width / n
+        for (i in 0 until n) {
+            drawCircle(
+                if ((i + 1) / n.toFloat() <= progress + 0.0001f) on else off,
+                step * 0.28f,
+                androidx.compose.ui.geometry.Offset(step * i + step / 2f, size.height / 2f),
+            )
+        }
+    }
+}
+
+/** Type the timer target in minutes, up to 12 hours. */
+@Composable
+private fun MinutesEntry(minutes: Int, onChange: (Int) -> Unit) {
+    var text by remember { mutableStateOf(minutes.toString()) }
+    LaunchedEffect(minutes) {
+        if (text.toIntOrNull() != minutes) text = minutes.toString()
+    }
+    Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+        androidx.compose.material3.OutlinedTextField(
+            value = text,
+            onValueChange = { v ->
+                val clean = v.filter { it.isDigit() }.take(4)
+                text = clean
+                val n = clean.toIntOrNull()
+                if (n != null && n in 1..MAX_GOAL_MIN) onChange(n)
+            },
+            label = { Text("Or type minutes (1 to $MAX_GOAL_MIN)") },
+            singleLine = true,
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+private const val FAV_PREFS = "myview_run_prefs"
+private const val FAV_KEY = "fav_distances"
+
+private fun loadFavs(ctx: Context): List<Int> =
+    ctx.getSharedPreferences(FAV_PREFS, Context.MODE_PRIVATE).getString(FAV_KEY, "").orEmpty()
+        .split(',').mapNotNull { it.trim().toIntOrNull() }.filter { it in MIN_GOAL_M..MAX_GOAL_M }
+
+private fun saveFavs(ctx: Context, list: List<Int>) {
+    ctx.getSharedPreferences(FAV_PREFS, Context.MODE_PRIVATE).edit().putString(FAV_KEY, list.joinToString(",")).apply()
+}
+
+/** Save the distances you use often ("my usual 7.5 km loop") and pick them again with one tap. */
+@Composable
+private fun FavouriteDistances(distM: Int, onPick: (Int) -> Unit) {
+    val ctx = LocalContext.current
+    var favs by remember { mutableStateOf(loadFavs(ctx)) }
+    Box(Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        ChipFlow {
+            favs.forEach { m -> ChoiceChip("\u2605 " + goalDistText(m), distM == m, { onPick(m) }) }
+            if (distM !in favs && favs.size < 8) {
+                ChoiceChip("Save " + goalDistText(distM), false, {
+                    favs = (favs + distM).sorted()
+                    saveFavs(ctx, favs)
+                })
+            }
+            if (distM in favs) {
+                ChoiceChip("Remove " + goalDistText(distM), false, {
+                    favs = favs - distM
+                    saveFavs(ctx, favs)
+                })
+            }
+        }
     }
 }

@@ -69,6 +69,7 @@ import com.x.myview.ui.theme.VitalityBlue
 import com.x.myview.ui.theme.VitalityGreen
 import com.x.myview.ui.theme.VitalityOrange
 import com.x.myview.ui.theme.VitalityRed
+import com.x.myview.ui.theme.VitalityViolet
 import com.x.myview.util.formatMl
 import com.x.myview.util.formatSteps
 import com.x.myview.util.niceDate
@@ -233,7 +234,7 @@ fun InsightsScreen(vm: MainViewModel, onBack: () -> Unit) {
         if (s7.size >= 3) {
             val avg = s7.sumOf { it.minutes } / s7.size
             val goalMin = settings.sleepGoalMin
-            out += Insight(Icons.Rounded.Bedtime, Color(0xFF7C5CFF), "Sleep",
+            out += Insight(Icons.Rounded.Bedtime, VitalityViolet, "Sleep",
                 "You slept ${avg / 60}h ${avg % 60}m on average this week. " + if (avg >= goalMin) "That meets your goal." else "That is ${(goalMin - avg)} minutes short of your goal each night.")
         }
         // Mood.
@@ -358,7 +359,11 @@ fun FastingScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             ProgressRing(progress.coerceIn(0f, 1f), size = 220.dp, stroke = 16.dp, color = VitalityOrange) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(if (fasting) "${elapsedMin / 60}h ${elapsedMin % 60}m" else "${goalH}h", fontSize = 38.sp, fontWeight = FontWeight.Bold)
+                    com.x.myview.ui.components.DotText(
+                        if (fasting) String.format(java.util.Locale.US, "%d:%02d", elapsedMin / 60, elapsedMin % 60) else "$goalH:00",
+                        pitch = 7.dp,
+                        color = scheme.onSurface,
+                    )
                     Text(if (fasting) "of ${goalH}h goal" else "goal", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                 }
             }

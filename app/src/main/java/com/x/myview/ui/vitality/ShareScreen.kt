@@ -93,7 +93,7 @@ class ShareData(
 )
 
 private val GRADIENTS = listOf(
-    intArrayOf(0xFFFF9A3D.toInt(), 0xFFE63D6B.toInt()),
+    intArrayOf(0xFF1B1A17.toInt(), 0xFF2E2B26.toInt()),
     intArrayOf(0xFF1D2B64.toInt(), 0xFFF8CDDA.toInt()),
     intArrayOf(0xFF0F2027.toInt(), 0xFF2C5364.toInt()),
     intArrayOf(0xFF11998E.toInt(), 0xFF38EF7D.toInt()),

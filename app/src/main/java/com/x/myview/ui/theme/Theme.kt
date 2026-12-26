@@ -72,11 +72,23 @@ val StepsTeal = Color(0xFF3DD6C6)
 val ElectricIndigo = Color(0xFF6366F1)
 
 /** Vitality look: one warm orange accent, a green for "go", and a ring colour for each daily number. */
-val VitalityOrange = Color(0xFFFF7A1A)
-val VitalityGreen = Color(0xFF2ECC71)
-val VitalityAmber = Color(0xFFFFB020)
-val VitalityRed = Color(0xFFFF4D4F)
-val VitalityBlue = Color(0xFF3B82F6)
+val VitalityOrange = Color(0xFFD71921) // the main accent, now Nothing red
+val VitalityGreen = Color(0xFF3F8F5F)
+val VitalityAmber = Color(0xFFC98A1B)
+val VitalityRed = Color(0xFFB5443A)
+val VitalityBlue = Color(0xFF4A6FA5)
+val VitalityViolet = Color(0xFF6C5FA7)
+
+/** Nothing look: light almond paper, near-black ink, one red accent. */
+val NothingRed = Color(0xFFD71921)
+val NothingInk = Color(0xFF1B1A17)
+val AlmondPage = Color(0xFFF1E7D5)
+val AlmondCard = Color(0xFFFBF7EE)
+val AlmondLine = Color(0xFFDCCFB6)
+
+/** The dark hero panels (profile, quests, share) are solid ink with a very faint lift. */
+fun nothingHeroBrush(): androidx.compose.ui.graphics.Brush =
+    androidx.compose.ui.graphics.Brush.linearGradient(listOf(NothingInk, Color(0xFF2E2B26)))
 
 val LocalIsDark = staticCompositionLocalOf { true }
 
@@ -224,69 +236,69 @@ private fun buildHealthScheme(dark: Boolean, amoled: Boolean): ColorScheme {
     }
 }
 
-/** Vitality look: orange accent, light grey sheet with white cards (dark: charcoal with slate cards). */
+/** Nothing look: light almond paper with off-white cards and ink text (dark: pure black with grey cards). Red accent. */
 private fun buildVitalityScheme(dark: Boolean, amoled: Boolean): ColorScheme {
-    val accent = VitalityOrange
+    val accent = NothingRed
     return if (dark) {
-        val bg = if (amoled) Color.Black else Color(0xFF111114)
-        val card = Color(0xFF1C1C21)
+        val bg = if (amoled) Color.Black else Color(0xFF0A0A0A)
+        val card = Color(0xFF161616)
         darkColorScheme(
-            primary = Color(0xFFFF8A3D),
-            onPrimary = Color(0xFF331400),
-            primaryContainer = Color(0xFF4A2406),
-            onPrimaryContainer = Color(0xFFFFDCC2),
-            secondary = VitalityGreen,
-            onSecondary = Color(0xFF00210F),
+            primary = Color(0xFFFF3B43),
+            onPrimary = Color.White,
+            primaryContainer = Color(0xFF4A0D10),
+            onPrimaryContainer = Color(0xFFFFD9DA),
+            secondary = Color(0xFF7FC79B),
+            onSecondary = Color(0xFF002111),
             secondaryContainer = Color(0xFF123A24),
             onSecondaryContainer = Color(0xFFC4F2D4),
-            tertiary = Color(0xFFFFC857),
+            tertiary = Color(0xFFE5B24A),
             onTertiary = Color(0xFF3A2A00),
             tertiaryContainer = Color(0xFF4A3A10),
             onTertiaryContainer = Color(0xFFFFE9B5),
             background = bg,
-            onBackground = Color(0xFFF2F2F5),
+            onBackground = Color(0xFFF4F1EA),
             surface = bg,
-            onSurface = Color(0xFFF2F2F5),
-            surfaceVariant = Color(0xFF2A2A31),
-            onSurfaceVariant = Color(0xFFB4B4BE),
+            onSurface = Color(0xFFF4F1EA),
+            surfaceVariant = Color(0xFF242424),
+            onSurfaceVariant = Color(0xFFA9A59B),
             surfaceTint = accent,
-            outline = Color(0xFF7C7C88),
-            outlineVariant = Color(0xFF2A2A31),
-            surfaceContainerLowest = Color(0xFF0C0C0F),
-            surfaceContainerLow = Color(0xFF17171B),
-            surfaceContainer = Color(0xFF1A1A1F),
+            outline = Color(0xFF6E6A62),
+            outlineVariant = Color(0xFF2A2A2A),
+            surfaceContainerLowest = Color(0xFF050505),
+            surfaceContainerLow = Color(0xFF101010),
+            surfaceContainer = Color(0xFF131313),
             surfaceContainerHigh = card,
-            surfaceContainerHighest = Color(0xFF26262C),
+            surfaceContainerHighest = Color(0xFF202020),
             error = Color(0xFFFFB4AB),
         )
     } else {
         lightColorScheme(
-            primary = Color(0xFFF26A00),
+            primary = NothingRed,
             onPrimary = Color.White,
-            primaryContainer = Color(0xFFFFE3CC),
-            onPrimaryContainer = Color(0xFF4A2000),
-            secondary = Color(0xFF1FAE5C),
+            primaryContainer = Color(0xFFF7D6D2),
+            onPrimaryContainer = Color(0xFF410004),
+            secondary = Color(0xFF3F8F5F),
             onSecondary = Color.White,
-            secondaryContainer = Color(0xFFD5F5E1),
+            secondaryContainer = Color(0xFFD9EBDD),
             onSecondaryContainer = Color(0xFF00391A),
-            tertiary = Color(0xFFE59A00),
+            tertiary = Color(0xFFC98A1B),
             onTertiary = Color.White,
-            tertiaryContainer = Color(0xFFFFEFC7),
+            tertiaryContainer = Color(0xFFF4E2B8),
             onTertiaryContainer = Color(0xFF3F2C00),
-            background = Color(0xFFF4F5F7),
-            onBackground = Color(0xFF17171C),
-            surface = Color(0xFFF4F5F7),
-            onSurface = Color(0xFF17171C),
-            surfaceVariant = Color(0xFFE7E8EC),
-            onSurfaceVariant = Color(0xFF666A75),
+            background = AlmondPage,
+            onBackground = NothingInk,
+            surface = AlmondPage,
+            onSurface = NothingInk,
+            surfaceVariant = Color(0xFFE6D9C2),
+            onSurfaceVariant = Color(0xFF6B6558),
             surfaceTint = accent,
-            outline = Color(0xFF9A9DA8),
-            outlineVariant = Color(0xFFE7E8EC),
-            surfaceContainerLowest = Color.White,
-            surfaceContainerLow = Color(0xFFFAFAFB),
-            surfaceContainer = Color(0xFFF7F7F9),
-            surfaceContainerHigh = Color.White,
-            surfaceContainerHighest = Color(0xFFECEDF1),
+            outline = Color(0xFF9A907D),
+            outlineVariant = AlmondLine,
+            surfaceContainerLowest = Color(0xFFFFFCF6),
+            surfaceContainerLow = Color(0xFFF7F0E2),
+            surfaceContainer = Color(0xFFF5EDDD),
+            surfaceContainerHigh = AlmondCard,
+            surfaceContainerHighest = Color(0xFFEADFCA),
             error = Color(0xFFB3261E),
         )
     }

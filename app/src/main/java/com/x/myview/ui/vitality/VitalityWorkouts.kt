@@ -224,7 +224,7 @@ private fun PlayButton(onClick: () -> Unit) {
             Modifier
                 .size(106.dp)
                 .bounceClick(onClick)
-                .background(Brush.verticalGradient(listOf(Color(0xFF55E08F), VitalityGreen, Color(0xFF14A653))), CircleShape),
+                .background(Brush.verticalGradient(listOf(VitalityGreen, VitalityGreen)), CircleShape),
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Rounded.PlayArrow, "Start", tint = Color.White, modifier = Modifier.size(58.dp)) }
     }

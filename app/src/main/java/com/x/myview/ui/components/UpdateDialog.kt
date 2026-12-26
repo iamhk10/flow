@@ -75,7 +75,7 @@ fun UpdateDialog(info: UpdateInfo, installed: String, onDismiss: () -> Unit) {
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .background(Brush.linearGradient(listOf(Color(0xFFFF9A3D), Color(0xFFFF5A1F), Color(0xFFE63D6B))))
+                    .background(com.x.myview.ui.theme.nothingHeroBrush())
                     .padding(vertical = 26.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -91,7 +91,7 @@ fun UpdateDialog(info: UpdateInfo, installed: String, onDismiss: () -> Unit) {
                         .background(Color.White, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Rounded.RocketLaunch, null, tint = Color(0xFFFF5A1F), modifier = Modifier.size(36.dp))
+                    Icon(Icons.Rounded.RocketLaunch, null, tint = com.x.myview.ui.theme.NothingRed, modifier = Modifier.size(36.dp))
                 }
             }
             Column(Modifier.padding(horizontal = 22.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -110,7 +110,7 @@ fun UpdateDialog(info: UpdateInfo, installed: String, onDismiss: () -> Unit) {
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
-                        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xFFFF5A1F)).padding(horizontal = 10.dp, vertical = 4.dp),
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(com.x.myview.ui.theme.NothingRed).padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
                 if (info.sizeMb > 0f) {
@@ -128,7 +128,7 @@ fun UpdateDialog(info: UpdateInfo, installed: String, onDismiss: () -> Unit) {
                             .verticalScroll(rememberScrollState())
                             .padding(14.dp),
                     ) {
-                        Text("What’s new", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color(0xFFFF5A1F))
+                        Text("What’s new", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = com.x.myview.ui.theme.NothingRed)
                         Spacer(Modifier.height(6.dp))
                         Text(info.notes, style = MaterialTheme.typography.bodySmall, lineHeight = 18.sp)
                     }
@@ -144,7 +144,7 @@ fun UpdateDialog(info: UpdateInfo, installed: String, onDismiss: () -> Unit) {
                         onDismiss()
                     },
                     modifier = Modifier.fillMaxWidth().height(50.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF5A1F), contentColor = Color.White),
+                    colors = ButtonDefaults.buttonColors(containerColor = com.x.myview.ui.theme.NothingRed, contentColor = Color.White),
                     shape = RoundedCornerShape(26.dp),
                 ) { Text(if (info.apkUrl.isBlank()) "Open release page" else "Update now", fontWeight = FontWeight.Bold) }
                 Spacer(Modifier.height(4.dp))
