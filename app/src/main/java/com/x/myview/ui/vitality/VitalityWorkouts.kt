@@ -128,7 +128,7 @@ fun VitalityWorkouts(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int)
             }
         }
 
-        VCard(Modifier.padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth(), shape = RoundedCornerShape(28.dp)) {
+        VCard(Modifier.padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth()) {
             Box(Modifier.fillMaxWidth()) {
                 IsoCity(VitalityOrange, Modifier.fillMaxWidth().height(250.dp))
                 Column(Modifier.padding(20.dp)) {

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Flow works fully offline. INTERNET is used only by the optional AI coach after a run
-         (and only when the user has typed a key in Settings); nothing else ever goes online. -->
+    <!-- Flow works offline. INTERNET is used for the update check, the optional AI coach (only with the
+         user's own key) and the satellite photos on the run map. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -53,6 +53,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Flow">
+
+        <!-- Google Maps key (empty unless the build was given one). Only used for the run map's Google option. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
 
         <activity
             android:name=".MainActivity"

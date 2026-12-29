@@ -81,12 +81,18 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, section: Int = 0, onOp
             SectionTitle("Theme")
             MvCard(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    ChipFlow {
-                        ChoiceChip("Auto", s.themeMode == ThemeMode.SYSTEM, { vm.updateSettings { it.copy(themeMode = ThemeMode.SYSTEM) } })
-                        ChoiceChip("Light", s.themeMode == ThemeMode.LIGHT, { vm.updateSettings { it.copy(themeMode = ThemeMode.LIGHT) } })
-                        ChoiceChip("Dark", s.themeMode == ThemeMode.DARK, { vm.updateSettings { it.copy(themeMode = ThemeMode.DARK) } })
-                        ChoiceChip("AMOLED", s.themeMode == ThemeMode.AMOLED, { vm.updateSettings { it.copy(themeMode = ThemeMode.AMOLED) } })
-                    }
+                    com.x.myview.ui.vitality.VRow(
+                        androidx.compose.material.icons.Icons.Rounded.Palette,
+                        MaterialTheme.colorScheme.primary,
+                        "Theme & Colors",
+                        s.design.label + "  •  " + when (s.themeMode) {
+                            ThemeMode.SYSTEM -> "Follow system"
+                            ThemeMode.LIGHT -> "Light"
+                            ThemeMode.DARK -> "Dark"
+                            ThemeMode.AMOLED -> "AMOLED"
+                        },
+                        null,
+                    ) { onOpen("theme") }
                     SwitchRow("Liquid glass", "Translucent floating bar and buttons", s.glass) { v ->
                         vm.updateSettings { it.copy(glass = v) }
                     }
@@ -256,6 +262,14 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, section: Int = 0, onOp
                     Spacer(Modifier.height(6.dp))
                     Text("Developer", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     ShimmerName("ΣTΣЯПITY")
+                    Spacer(Modifier.height(8.dp))
+                    com.x.myview.ui.vitality.VRow(
+                        androidx.compose.material.icons.Icons.Rounded.Info,
+                        MaterialTheme.colorScheme.primary,
+                        "About & more apps",
+                        "Update check, developer and other apps",
+                        null,
+                    ) { onOpen("about") }
                 }
             }
             }

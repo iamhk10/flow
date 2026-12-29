@@ -502,7 +502,9 @@ private fun OverlayHost(vm: MainViewModel, key: String, open: (String) -> Unit, 
             .statusBarsPadding(),
     ) {
         when (parts[0]) {
-            "settings" -> SettingsScreen(vm, onBack = close)
+            "settings" -> SettingsScreen(vm, onBack = close, onOpen = open)
+            "about" -> com.x.myview.ui.vitality.AboutScreen(onBack = close)
+            "theme" -> com.x.myview.ui.vitality.ThemeScreen(vm, onBack = close)
             "menu" -> SettingsScreen(vm, onBack = close, section = id.toInt(), onOpen = open)
             "profile" -> ProfileScreen(vm, onBack = close)
             "report" -> ReportScreen(vm, onBack = close)

@@ -34,6 +34,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.x.myview.ui.components.bounceClick
+import com.x.myview.ui.theme.LocalDesign
+import com.x.myview.ui.theme.NavMark
 import com.x.myview.ui.theme.VitalityOrange
 
 private class VTab(val label: String, val icon: ImageVector)
@@ -58,12 +60,13 @@ fun vitalityPos(tab: Int): Int = when (tab) {
 /** Flat almond bar with four tabs; the chosen one turns orange. */
 @Composable
 fun VitalityNavBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
+    val design = LocalDesign.current
+    val shape = RoundedCornerShape(topStart = design.navRadius, topEnd = design.navRadius)
     Column(
         modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .border(if (design.border) 1.dp else 0.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .navigationBarsPadding(),
     ) {
         Row(
@@ -82,11 +85,22 @@ fun VitalityNavBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = 
                     Modifier.weight(1f).bounceClick { onSelect(i) }.padding(vertical = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Icon(t.icon, t.label, tint = tint, modifier = Modifier.size(26.dp))
+                    if (design.navMark == NavMark.PILL) {
+                        // Samsung style: the chosen icon sits in a soft pill of the accent colour.
+                        val pill by animateColorAsState(if (on) VitalityOrange.copy(alpha = 0.16f) else Color.Transparent, tween(240), label = "vpill$i")
+                        Box(
+                            Modifier.background(pill, RoundedCornerShape(50)).padding(horizontal = 18.dp, vertical = 3.dp),
+                            contentAlignment = Alignment.Center,
+                        ) { Icon(t.icon, t.label, tint = tint, modifier = Modifier.size(26.dp)) }
+                    } else {
+                        Icon(t.icon, t.label, tint = tint, modifier = Modifier.size(26.dp))
+                    }
                     Spacer(Modifier.height(3.dp))
                     Text(t.label, color = tint, fontSize = 12.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium)
-                    Spacer(Modifier.height(3.dp))
-                    Box(Modifier.size(4.dp).background(if (on) VitalityOrange else Color.Transparent, CircleShape))
+                    if (design.navMark == NavMark.DOT) {
+                        Spacer(Modifier.height(3.dp))
+                        Box(Modifier.size(4.dp).background(if (on) VitalityOrange else Color.Transparent, CircleShape))
+                    }
                 }
             }
         }

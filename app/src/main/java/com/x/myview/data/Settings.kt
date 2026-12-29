@@ -16,6 +16,15 @@ enum class FontOption(val label: String) {
 /** Overall look. Health is the Google Health style (default); Midnight is silver and violet glass; Classic is the first design. */
 enum class AppLook(val label: String) { MIDNIGHT("Midnight"), CLASSIC("Classic"), BENTO("Bento"), HEALTH("Health"), VITALITY("Vitality") }
 
+/** The phone-maker style of the app: colours, corner size and bar style change with it. */
+enum class DesignStyle(val label: String) {
+    NOTHING("Nothing"),
+    APPLE("Apple"),
+    SAMSUNG("Samsung"),
+    HUAWEI("Huawei"),
+    OPPO("Oppo"),
+}
+
 /** Health and Vitality share the clean "white cards on a pale sheet" components. */
 val AppLook.healthLike: Boolean get() = this == AppLook.HEALTH || this == AppLook.VITALITY
 
@@ -63,6 +72,7 @@ data class AppSettings(
     /** Keep counting steps in the background with a quiet notification, so widgets update at once. */
     val liveSteps: Boolean = true,
     val look: AppLook = AppLook.VITALITY,
+    val design: DesignStyle = DesignStyle.NOTHING,
     val displayFont: DisplayFont = DisplayFont.BLACK,
     /** Look of the picture-style widgets: 0 = light, 1 = dark, 2 = accent colour. */
     val widgetStyle: Int = 0,
@@ -111,6 +121,7 @@ class SettingsStore(context: Context) {
             liveSteps = prefs.getBoolean("liveSteps", true),
             // One look only: the combined Vitality design.
             look = AppLook.VITALITY,
+            design = DesignStyle.values().getOrElse(prefs.getInt("design", 0)) { DesignStyle.NOTHING },
             displayFont = if (prefs.getInt("fontChoice", if (prefs.getInt("fontOption", 0) == 4) 1 else 0) == 1) DisplayFont.SERIF else DisplayFont.BLACK,
             widgetStyle = prefs.getInt("widgetStyle", 0).coerceIn(0, 2),
             geminiKey = prefs.getString("geminiKey", "") ?: "",
@@ -142,6 +153,7 @@ class SettingsStore(context: Context) {
             .putBoolean("celebrate", next.celebrate)
             .putBoolean("liveSteps", next.liveSteps)
             .putInt("look3", AppLook.VITALITY.ordinal)
+            .putInt("design", next.design.ordinal)
             .putInt("widgetStyle", next.widgetStyle)
             .putString("geminiKey", next.geminiKey)
             .putBoolean("voiceCoach", next.voiceCoach)

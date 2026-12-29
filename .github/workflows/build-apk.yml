@@ -29,6 +29,9 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build release APK
+        env:
+          # Optional: add a MAPS_API_KEY secret to switch the run map to real Google Maps.
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
         run: gradle assembleRelease --stacktrace
 
       - name: Name the APK Flow.apk

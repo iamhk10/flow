@@ -14,6 +14,8 @@ splash = "1.0.1"
 healthConnect = "1.1.0-alpha07"
 codeScanner = "16.1.0"
 zxing = "3.5.3"
+playServicesMaps = "18.2.0"
+mapsCompose = "4.4.1"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -34,6 +36,8 @@ androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", versi
 androidx-health-connect = { module = "androidx.health.connect:connect-client", version.ref = "healthConnect" }
 google-code-scanner = { module = "com.google.android.gms:play-services-code-scanner", version.ref = "codeScanner" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+google-play-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
+google-maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 
