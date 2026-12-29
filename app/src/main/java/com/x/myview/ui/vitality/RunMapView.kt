@@ -13,7 +13,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDecay
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.exponentialDecay
+import androidx.compose.animation.core.FloatExponentialDecaySpec
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -530,7 +530,7 @@ private fun TileEngine(
                             val dy = v.y / speed
                             holder.fling = scope.launch {
                                 var last = 0f
-                                animateDecay(0f, speed, exponentialDecay<Float>(frictionMultiplier = 1.6f)) { value, _ ->
+                                animateDecay(0f, speed, FloatExponentialDecaySpec(frictionMultiplier = 1.6f)) { value, _ ->
                                     val d = value - last
                                     last = value
                                     gesture(Offset(vw / 2f, vh / 2f), Offset(dx * d, dy * d), 1f)
