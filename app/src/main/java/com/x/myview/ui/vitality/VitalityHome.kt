@@ -171,7 +171,7 @@ fun VitalityHome(vm: MainViewModel, onOpen: (String) -> Unit, onGoTab: (Int) -> 
                     .padding(horizontal = 16.dp, vertical = 6.dp)
                     .fillMaxWidth()
                     .staggerIn(0)
-                    .background(com.x.myview.ui.theme.nothingHeroBrush(), androidx.compose.foundation.shape.RoundedCornerShape(28.dp)),
+                    .background(com.x.myview.ui.theme.nothingHeroBrush(), androidx.compose.foundation.shape.RoundedCornerShape(com.x.myview.ui.theme.LocalDesign.current.cardRadius)),
             ) {
                 Column(Modifier.padding(20.dp)) {
                     Text(

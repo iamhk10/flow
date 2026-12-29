@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -37,6 +39,7 @@ import androidx.core.view.WindowCompat
 import com.x.myview.data.AppLook
 import com.x.myview.data.healthLike
 import com.x.myview.data.AppSettings
+import com.x.myview.data.DesignStyle
 import com.x.myview.data.DisplayFont
 import com.x.myview.data.FontOption
 import com.x.myview.data.ThemeMode
@@ -72,7 +75,7 @@ val StepsTeal = Color(0xFF3DD6C6)
 val ElectricIndigo = Color(0xFF6366F1)
 
 /** Vitality look: one warm orange accent, a green for "go", and a ring colour for each daily number. */
-val VitalityOrange = Color(0xFFD71921) // the main accent, now Nothing red
+val VitalityOrange: Color get() = ThemeState.accent // the main accent of the chosen design
 val VitalityGreen = Color(0xFF3F8F5F)
 val VitalityAmber = Color(0xFFC98A1B)
 val VitalityRed = Color(0xFFB5443A)
@@ -80,15 +83,88 @@ val VitalityBlue = Color(0xFF4A6FA5)
 val VitalityViolet = Color(0xFF6C5FA7)
 
 /** Nothing look: light almond paper, near-black ink, one red accent. */
-val NothingRed = Color(0xFFD71921)
+val NothingRed: Color get() = ThemeState.accent
 val NothingInk = Color(0xFF1B1A17)
 val AlmondPage = Color(0xFFF1E7D5)
 val AlmondCard = Color(0xFFFBF7EE)
 val AlmondLine = Color(0xFFDCCFB6)
 
-/** The dark hero panels (profile, quests, share) are solid ink with a very faint lift. */
+/** The hero panels (profile, update pop-up, share): ink for Nothing, a rich accent gradient for the other designs. */
 fun nothingHeroBrush(): androidx.compose.ui.graphics.Brush =
-    androidx.compose.ui.graphics.Brush.linearGradient(listOf(NothingInk, Color(0xFF2E2B26)))
+    androidx.compose.ui.graphics.Brush.linearGradient(listOf(ThemeState.heroA, ThemeState.heroB))
+
+/** The colours that many screens read directly. FlowTheme updates them when the design or mode changes. */
+object ThemeState {
+    var accent by mutableStateOf(Color(0xFFD71921))
+    var heroA by mutableStateOf(Color(0xFF1B1A17))
+    var heroB by mutableStateOf(Color(0xFF2E2B26))
+}
+
+enum class NavMark { DOT, PILL, NONE }
+
+/** Everything that makes one phone maker's look different from another. */
+class DesignSpec(
+    val style: DesignStyle,
+    val blurb: String,
+    val accentLight: Color,
+    val accentDark: Color,
+    val cardRadius: Dp,
+    val border: Boolean,
+    val navRadius: Dp,
+    val navMark: NavMark,
+    val lightBg: Color,
+    val lightCard: Color,
+    val lightLine: Color,
+    val lightInk: Color,
+    val lightMuted: Color,
+    val darkBg: Color,
+    val darkCard: Color,
+    val darkLine: Color,
+    val darkInk: Color,
+    val darkMuted: Color,
+    val heroA: Color,
+    val heroB: Color,
+)
+
+fun designSpec(style: DesignStyle): DesignSpec = when (style) {
+    DesignStyle.NOTHING -> DesignSpec(
+        style, "Almond paper, ink black and one red accent. Thin outlines and round dots.",
+        Color(0xFFD71921), Color(0xFFFF3B43), 28.dp, true, 26.dp, NavMark.DOT,
+        AlmondPage, AlmondCard, AlmondLine, NothingInk, Color(0xFF6B6558),
+        Color(0xFF0A0A0A), Color(0xFF161616), Color(0xFF2A2A2A), Color(0xFFF4F1EA), Color(0xFFA9A59B),
+        Color(0xFF1B1A17), Color(0xFF2E2B26),
+    )
+    DesignStyle.APPLE -> DesignSpec(
+        style, "iOS style: grouped grey sheet, white cards, system blue, soft rounded corners.",
+        Color(0xFF007AFF), Color(0xFF0A84FF), 20.dp, false, 22.dp, NavMark.NONE,
+        Color(0xFFF2F2F7), Color.White, Color(0xFFE5E5EA), Color(0xFF000000), Color(0xFF6C6C70),
+        Color(0xFF000000), Color(0xFF1C1C1E), Color(0xFF38383A), Color.White, Color(0xFF98989F),
+        Color(0xFF0A84FF), Color(0xFF5E5CE6),
+    )
+    DesignStyle.SAMSUNG -> DesignSpec(
+        style, "One UI style: big round cards, calm light grey, clear blue, pill highlight on the bar.",
+        Color(0xFF0381FE), Color(0xFF3E91FF), 32.dp, false, 30.dp, NavMark.PILL,
+        Color(0xFFF3F3F3), Color.White, Color(0xFFE3E3E3), Color(0xFF111111), Color(0xFF6A6A6A),
+        Color(0xFF000000), Color(0xFF1D1D1F), Color(0xFF2E2E30), Color(0xFFF2F2F2), Color(0xFF9A9A9E),
+        Color(0xFF1F6FFF), Color(0xFF0A4FD0),
+    )
+    DesignStyle.HUAWEI -> DesignSpec(
+        style, "HarmonyOS style: cool light grey, flat white cards, Huawei blue, clean tight corners.",
+        Color(0xFF0A59F7), Color(0xFF3D82FF), 24.dp, false, 16.dp, NavMark.NONE,
+        Color(0xFFF1F3F5), Color.White, Color(0xFFE1E5EA), Color(0xFF182431), Color(0xFF5E6B79),
+        Color(0xFF000000), Color(0xFF1C1C1E), Color(0xFF2C2C2E), Color(0xFFE6EAF0), Color(0xFF8E98A5),
+        Color(0xFF0A59F7), Color(0xFF3D82FF),
+    )
+    DesignStyle.OPPO -> DesignSpec(
+        style, "ColorOS style: warm soft white, fresh green accent, smooth round shapes.",
+        Color(0xFF00A86B), Color(0xFF2FD98A), 26.dp, false, 28.dp, NavMark.DOT,
+        Color(0xFFF4F5F3), Color.White, Color(0xFFE4E7E2), Color(0xFF1A1C1A), Color(0xFF686D68),
+        Color(0xFF0B0D0B), Color(0xFF181B18), Color(0xFF2A2E2A), Color(0xFFEEF2EE), Color(0xFF9AA39A),
+        Color(0xFF00A86B), Color(0xFF007F52),
+    )
+}
+
+val LocalDesign = staticCompositionLocalOf { designSpec(DesignStyle.NOTHING) }
 
 val LocalIsDark = staticCompositionLocalOf { true }
 
@@ -234,6 +310,46 @@ private fun buildHealthScheme(dark: Boolean, amoled: Boolean): ColorScheme {
             error = Color(0xFFB3261E),
         )
     }
+}
+
+/** The Apple, Samsung, Huawei and Oppo styles: the same structure, each with its own colours. */
+private fun buildDesignScheme(dark: Boolean, amoled: Boolean, d: DesignSpec): ColorScheme {
+    val accent = if (dark) d.accentDark else d.accentLight
+    val bg = if (dark) (if (amoled) Color.Black else d.darkBg) else d.lightBg
+    val card = if (dark) d.darkCard else d.lightCard
+    val line = if (dark) d.darkLine else d.lightLine
+    val ink = if (dark) d.darkInk else d.lightInk
+    val muted = if (dark) d.darkMuted else d.lightMuted
+    val base = if (dark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = accent,
+        onPrimary = onColorFor(accent),
+        primaryContainer = lerp(card, accent, if (dark) 0.30f else 0.16f),
+        onPrimaryContainer = ink,
+        secondary = if (dark) Color(0xFF7FC79B) else Color(0xFF2E9A55),
+        onSecondary = if (dark) Color(0xFF002111) else Color.White,
+        secondaryContainer = lerp(card, Color(0xFF34C759), if (dark) 0.28f else 0.16f),
+        onSecondaryContainer = ink,
+        tertiary = if (dark) Color(0xFFFFB340) else Color(0xFFE08A00),
+        onTertiary = if (dark) Color(0xFF3A2A00) else Color.White,
+        tertiaryContainer = lerp(card, Color(0xFFFF9500), if (dark) 0.28f else 0.16f),
+        onTertiaryContainer = ink,
+        background = bg,
+        onBackground = ink,
+        surface = bg,
+        onSurface = ink,
+        surfaceVariant = lerp(bg, ink, 0.07f),
+        onSurfaceVariant = muted,
+        surfaceTint = accent,
+        outline = muted,
+        outlineVariant = line,
+        surfaceContainerLowest = card,
+        surfaceContainerLow = lerp(bg, card, 0.5f),
+        surfaceContainer = lerp(bg, card, 0.75f),
+        surfaceContainerHigh = card,
+        surfaceContainerHighest = lerp(card, ink, 0.07f),
+        error = if (dark) Color(0xFFFFB4AB) else Color(0xFFD93025),
+    )
 }
 
 /** Nothing look: light almond paper with off-white cards and ink text (dark: pure black with grey cards). Red accent. */
@@ -474,12 +590,24 @@ fun FlowTheme(settings: AppSettings, content: @Composable () -> Unit) {
         val base = if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         if (amoled) base.toAmoled() else base
     } else {
-        remember(seed, dark, amoled, settings.look) {
-            if (vitality) buildVitalityScheme(dark, amoled)
+        remember(seed, dark, amoled, settings.look, settings.design) {
+            if (vitality) {
+                if (settings.design == DesignStyle.NOTHING) buildVitalityScheme(dark, amoled)
+                else buildDesignScheme(dark, amoled, designSpec(settings.design))
+            }
             else if (health) buildHealthScheme(dark, amoled)
             else if (bento) buildBentoScheme(dark, amoled)
             else buildScheme(seed, dark, amoled, settings.look == AppLook.MIDNIGHT)
         }
+    }
+
+    // Screens read the accent and the hero colours straight from ThemeState, so keep it in step with the design.
+    val design = designSpec(settings.design)
+    remember(settings.design, dark) {
+        ThemeState.accent = if (dark) design.accentDark else design.accentLight
+        ThemeState.heroA = if (dark && settings.design == DesignStyle.NOTHING) Color(0xFF26231F) else design.heroA
+        ThemeState.heroB = design.heroB
+        0
     }
 
     val view = LocalView.current
@@ -507,6 +635,7 @@ fun FlowTheme(settings: AppSettings, content: @Composable () -> Unit) {
         LocalGlass provides settings.glass,
         LocalHapticsOn provides settings.haptics,
         LocalLook provides settings.look,
+        LocalDesign provides design,
     ) {
         MaterialTheme(colorScheme = scheme, typography = typography) {
             // Text and icons outside a Surface default to black. Providing the content colour here

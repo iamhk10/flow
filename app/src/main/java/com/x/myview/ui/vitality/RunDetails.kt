@@ -1,6 +1,15 @@
 package com.x.myview.ui.vitality
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -99,7 +108,7 @@ fun RunDetailsScreen(at: Long, onBack: () -> Unit, onShare: () -> Unit) {
         }
         Box(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp)) {
             if (tab == 0) {
-                RouteMap(route, Modifier.fillMaxSize())
+                if (route.size >= 2) RunMapView(route, Modifier.fillMaxSize(), bottomPad = 250.dp) else RouteMap(route, Modifier.fillMaxSize())
                 if (route.size < 2) {
                     Text(
                         "The path was not saved for this run (it was recorded before this version).",
@@ -110,7 +119,24 @@ fun RunDetailsScreen(at: Long, onBack: () -> Unit, onShare: () -> Unit) {
             } else {
                 SplitsChart(rec, Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp, bottom = 250.dp, top = 16.dp))
             }
-            StatsCard(rec, Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).navigationBarsPadding().padding(bottom = 16.dp))
+            // The card rises in with a soft spring once the screen is open.
+            val rise = remember(at) { Animatable(0f) }
+            LaunchedEffect(at) {
+                delay(250)
+                rise.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow))
+            }
+            StatsCard(
+                rec,
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .graphicsLayer {
+                        translationY = (1f - rise.value) * 220.dp.toPx()
+                        alpha = rise.value.coerceIn(0f, 1f)
+                    }
+                    .padding(horizontal = 16.dp)
+                    .navigationBarsPadding()
+                    .padding(bottom = 16.dp),
+            )
         }
     }
 }
@@ -118,8 +144,9 @@ fun RunDetailsScreen(at: Long, onBack: () -> Unit, onShare: () -> Unit) {
 @Composable
 private fun StatsCard(rec: RunRecord, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
-    val p = distParts(rec.distanceM)
-    VCard(modifier.fillMaxWidth(), shape = RoundedCornerShape(26.dp)) {
+    val shownM by animateFloatAsState(rec.distanceM, tween(1400, delayMillis = 400, easing = FastOutSlowInEasing), label = "distCount")
+    val p = distParts(shownM)
+    VCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(20.dp)) {
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(p.first, fontSize = 44.sp, fontWeight = FontWeight.Bold)

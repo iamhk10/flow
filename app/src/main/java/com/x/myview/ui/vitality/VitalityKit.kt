@@ -48,15 +48,17 @@ import com.x.myview.ui.components.bounceClick
 fun VCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
+    shape: androidx.compose.ui.graphics.Shape? = null,
     content: @Composable () -> Unit,
 ) {
+    val design = com.x.myview.ui.theme.LocalDesign.current
+    val s = shape ?: RoundedCornerShape(design.cardRadius)
     Box(
         modifier
             .then(if (onClick != null) Modifier.bounceClick(onClick) else Modifier)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
+            .clip(s)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, s)
+            .then(if (design.border) Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, s) else Modifier),
     ) { content() }
 }
 

@@ -13,8 +13,13 @@ android {
         applicationId = "com.x.myview"
         minSdk = 26
         targetSdk = 34
-        versionCode = 13
-        versionName = "1.12.1"
+        versionCode = 14
+        versionName = "1.13.0"
+        // Optional Google Maps key. Without it the run map uses free Esri satellite photos.
+        // Set it as the MAPS_API_KEY secret on GitHub (or the environment) to switch on the real Google map.
+        val mapsKey = (System.getenv("MAPS_API_KEY") ?: (project.findProperty("MAPS_API_KEY") as String?) ?: "").trim()
+        manifestPlaceholders["MAPS_API_KEY"] = mapsKey
+        buildConfigField("String", "MAPS_API_KEY", "\"$mapsKey\"")
         // Output file becomes Flow-release.apk
         setProperty("archivesBaseName", "Flow")
     }
@@ -57,6 +62,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     packaging {
         resources {
@@ -77,6 +83,8 @@ dependencies {
     implementation(libs.androidx.health.connect)
     implementation(libs.google.code.scanner)
     implementation(libs.zxing.core)
+    implementation(libs.google.play.maps)
+    implementation(libs.google.maps.compose)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
